@@ -1,0 +1,57 @@
+{
+  "rerun_now": false,
+  "runs": [
+    {
+      "source": "runs/amendment01-recheck/nonintegration-final.xml",
+      "archived_file": "nonintegration-final.xml",
+      "sha256": "0cbd04d2c9d9115ef3129af0c24077bfb6285087447214ebf127db8b6dae24ac",
+      "tests": 336,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "source": "runs/amendment01-recheck/integration-final.xml",
+      "archived_file": "integration-final.xml",
+      "sha256": "74f07273482496b11d53c1f1a86c6012522427ef391d56ea390107f629bf4b3c",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "recorded_source_files": 30,
+  "all_recorded_source_hashes_match": true,
+  "source_hash_matches": {
+    "src/sbo/__init__.py": true,
+    "src/sbo/acquisition.py": true,
+    "src/sbo/baseline.py": true,
+    "src/sbo/config.py": true,
+    "src/sbo/design.py": true,
+    "src/sbo/doe.py": true,
+    "src/sbo/evaluator.py": true,
+    "src/sbo/fitting.py": true,
+    "src/sbo/geometry.py": true,
+    "src/sbo/m2_cli.py": true,
+    "src/sbo/optimizer.py": true,
+    "src/sbo/polar.py": true,
+    "src/sbo/protocol.py": true,
+    "src/sbo/records.py": true,
+    "src/sbo/reporting.py": true,
+    "src/sbo/sampling.py": true,
+    "src/sbo/screening.py": true,
+    "src/sbo/stages.py": true,
+    "src/sbo/store.py": true,
+    "src/sbo/surrogate.py": true,
+    "src/sbo/verification.py": true,
+    "src/sbo/xfoil_runner.py": true,
+    "scripts/01_preflight.py": true,
+    "scripts/02_baseline.py": true,
+    "scripts/03_doe.py": true,
+    "scripts/04_fit.py": true,
+    "scripts/05_optimize.py": true,
+    "scripts/06_verify.py": true,
+    "scripts/07_report.py": true,
+    "scripts/08_screen_domain.py": true
+  }
+}

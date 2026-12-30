@@ -1,3 +1,7 @@
+> **当前版本入口：** [当前实现与增量开发归档](current/README.md)（2026-12-30，基线 `0e9041c`）。
+> 下方保留首次归档及已注明日期的后补正文；其中的二维设计、模块数量和测试数据属于旧快照。当前架构、三变量数学流程及文件功能请从上方入口阅读。
+
+<!-- legacy-snapshot-body -->
 # Kuruisaki/sbo 项目开发归档
 
 归档日期：2026-10-15（Asia/Shanghai）。代码快照：`d670b51fb0bc1089f46677e6852a055902c28dee`，分支 `main`，本地远端引用 `origin/main`。项目地址：[Kuruisaki/sbo](https://github.com/Kuruisaki/sbo)。

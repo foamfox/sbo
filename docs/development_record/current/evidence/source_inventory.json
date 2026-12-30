@@ -1,0 +1,2875 @@
+{
+  "base_commit": "0e9041c6be7fde9a9e66f63b801126cd2c7d0c8d",
+  "counts": {
+    "src": 22,
+    "scripts": 8,
+    "tests": 24
+  },
+  "files": [
+    {
+      "path": "src/sbo/__init__.py",
+      "sha256": "16f6eba72e59a1f2cb1463ea7b61552b2b87cd1b42330cb677d04001eb9bdef5",
+      "functions": [],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "16f6eba72e59a1f2cb1463ea7b61552b2b87cd1b42330cb677d04001eb9bdef5",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/acquisition.py",
+      "sha256": "38512ebd957902eed4c468f5b9ae7e9250f31b55333b70d533fa6c61d065b009",
+      "functions": [
+        {
+          "name": "expected_improvement",
+          "line": 31
+        },
+        {
+          "name": "validate_acquisition_settings",
+          "line": 49
+        },
+        {
+          "name": "candidate_pool",
+          "line": 78
+        },
+        {
+          "name": "_coordinates",
+          "line": 110
+        },
+        {
+          "name": "propose",
+          "line": 119
+        }
+      ],
+      "classes": [
+        {
+          "name": "CandidateExhausted",
+          "line": 27,
+          "methods": []
+        }
+      ],
+      "relative_imports": [
+        "design",
+        "geometry",
+        "sampling",
+        "surrogate"
+      ],
+      "normalized_lf_sha256": "916b67e110d41ba8738b830f6833c80331ac30831417b901d97c96914b63e4f6",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/baseline.py",
+      "sha256": "c2b33696e170807dae9d412ece8f98c54ca5643851cb0ea23bce3d7a45d6dd29",
+      "functions": [
+        {
+          "name": "geometry_diagnostics",
+          "line": 18
+        },
+        {
+          "name": "pressure_diagnostics",
+          "line": 63
+        },
+        {
+          "name": "_plots",
+          "line": 85
+        },
+        {
+          "name": "run_baseline",
+          "line": 109
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "config",
+        "design",
+        "evaluator",
+        "geometry",
+        "stages"
+      ],
+      "normalized_lf_sha256": "3b2b48f3674010eeaf43d8040b44d4ab57822843d8836cc08c06abb7f01bcdd6",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/config.py",
+      "sha256": "4678ae9027e66eb0fd5dde9b8cebc345c3231a32c4a4a318505a932980ecc284",
+      "functions": [
+        {
+          "name": "_validate_mpt",
+          "line": 246
+        },
+        {
+          "name": "_unique_mapping",
+          "line": 308
+        },
+        {
+          "name": "_leaves",
+          "line": 323
+        },
+        {
+          "name": "_freeze",
+          "line": 336
+        },
+        {
+          "name": "canonical_json",
+          "line": 344
+        },
+        {
+          "name": "file_sha256",
+          "line": 348
+        },
+        {
+          "name": "write_json",
+          "line": 356
+        },
+        {
+          "name": "validate_config",
+          "line": 363
+        },
+        {
+          "name": "load_config",
+          "line": 493
+        },
+        {
+          "name": "create_run",
+          "line": 501
+        },
+        {
+          "name": "verify_run_config",
+          "line": 522
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConfigurationError",
+          "line": 22,
+          "methods": []
+        },
+        {
+          "name": "_UniqueLoader",
+          "line": 304,
+          "methods": []
+        },
+        {
+          "name": "FrozenConfig",
+          "line": 474,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 475
+            },
+            {
+              "name": "__getitem__",
+              "line": 480
+            },
+            {
+              "name": "__iter__",
+              "line": 483
+            },
+            {
+              "name": "__len__",
+              "line": 486
+            },
+            {
+              "name": "to_dict",
+              "line": 489
+            }
+          ]
+        }
+      ],
+      "relative_imports": [
+        "acquisition",
+        "design",
+        "geometry",
+        "polar",
+        "protocol",
+        "surrogate",
+        "xfoil_runner"
+      ],
+      "normalized_lf_sha256": "6cbe4cf20fa11ec27f18ce9c76571131604e2c90c34600553a850bb76f18b0fa",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/design.py",
+      "sha256": "8f067d7eb54ce1b76adf84c507d61341c49b4fddc8affc25d47a1b9c5106e2e4",
+      "functions": [
+        {
+          "name": "_hash",
+          "line": 8
+        },
+        {
+          "name": "is_mpt",
+          "line": 12
+        },
+        {
+          "name": "gp_settings",
+          "line": 16
+        },
+        {
+          "name": "vector",
+          "line": 20
+        },
+        {
+          "name": "unit_vector",
+          "line": 24
+        },
+        {
+          "name": "initial_training_count",
+          "line": 28
+        },
+        {
+          "name": "canonicalize_design",
+          "line": 62
+        },
+        {
+          "name": "canonical_units",
+          "line": 96
+        }
+      ],
+      "classes": [
+        {
+          "name": "DesignSpec",
+          "line": 34,
+          "methods": [
+            {
+              "name": "from_config",
+              "line": 43
+            }
+          ]
+        },
+        {
+          "name": "DesignRecord",
+          "line": 50,
+          "methods": [
+            {
+              "name": "to_dict",
+              "line": 58
+            }
+          ]
+        }
+      ],
+      "relative_imports": [
+        "sampling"
+      ],
+      "normalized_lf_sha256": "cf9b8312c4467327eb01788a8182384a4c115b221ef42aaef63d2abd028b8e50",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/doe.py",
+      "sha256": "5e3392910e5cf20ee73792e9b2252a89f4456f1796087cf7987e5dea7f0ee991",
+      "functions": [
+        {
+          "name": "_reserve_design",
+          "line": 20
+        },
+        {
+          "name": "_plot",
+          "line": 29
+        },
+        {
+          "name": "_validate_results",
+          "line": 53
+        },
+        {
+          "name": "run_doe",
+          "line": 64
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "config",
+        "design",
+        "evaluator",
+        "sampling",
+        "screening",
+        "stages"
+      ],
+      "normalized_lf_sha256": "e8a7ffa388d08435c2e6ebb29e444067402f6addb39bdacbf3daff42eace7881",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/evaluator.py",
+      "sha256": "f88f4af3bcb3eb2ef623079a81275458102beb7c9f42191ae1fd5cf016f5e053",
+      "functions": [
+        {
+          "name": "_now",
+          "line": 40
+        },
+        {
+          "name": "_runner_from_dict",
+          "line": 68
+        },
+        {
+          "name": "_pressure_check",
+          "line": 78
+        },
+        {
+          "name": "build_cache_key",
+          "line": 88
+        }
+      ],
+      "classes": [
+        {
+          "name": "EvaluationStore",
+          "line": 44,
+          "methods": [
+            {
+              "name": "register_design",
+              "line": 49
+            },
+            {
+              "name": "latest",
+              "line": 50
+            },
+            {
+              "name": "begin_evaluation",
+              "line": 51
+            },
+            {
+              "name": "reserve_attempt",
+              "line": 52
+            },
+            {
+              "name": "record_launch",
+              "line": 53
+            },
+            {
+              "name": "finish_attempt",
+              "line": 54
+            },
+            {
+              "name": "finish_evaluation",
+              "line": 55
+            },
+            {
+              "name": "event",
+              "line": 56
+            },
+            {
+              "name": "budget_snapshot",
+              "line": 57
+            },
+            {
+              "name": "get_result",
+              "line": 58
+            },
+            {
+              "name": "get_request",
+              "line": 59
+            },
+            {
+              "name": "attempt_rows",
+              "line": 60
+            },
+            {
+              "name": "has_evaluation",
+              "line": 61
+            },
+            {
+              "name": "review_accepted",
+              "line": 62
+            },
+            {
+              "name": "save_review",
+              "line": 63
+            },
+            {
+              "name": "export_csv",
+              "line": 64
+            },
+            {
+              "name": "close",
+              "line": 65
+            }
+          ]
+        },
+        {
+          "name": "Evaluator",
+          "line": 100,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 101
+            },
+            {
+              "name": "close",
+              "line": 111
+            },
+            {
+              "name": "__enter__",
+              "line": 115
+            },
+            {
+              "name": "__exit__",
+              "line": 118
+            },
+            {
+              "name": "_cache_valid",
+              "line": 121
+            },
+            {
+              "name": "evaluate",
+              "line": 150
+            },
+            {
+              "name": "physical_context_hash",
+              "line": 317
+            },
+            {
+              "name": "_geometry_invalid",
+              "line": 326
+            },
+            {
+              "name": "_recover_attempt",
+              "line": 356
+            },
+            {
+              "name": "resume",
+              "line": 411
+            },
+            {
+              "name": "review",
+              "line": 417
+            }
+          ]
+        }
+      ],
+      "relative_imports": [
+        "config",
+        "design",
+        "geometry",
+        "polar",
+        "records",
+        "store",
+        "xfoil_runner"
+      ],
+      "normalized_lf_sha256": "bf93b9c3475237362bb6f253bdbbcbbd1d5578a55fb40040dc7cc246942f5c10",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/fitting.py",
+      "sha256": "14bbc9ebe805e884256568458d7235fa18c9976cd4378a04250f1ff5a25d3de4",
+      "functions": [
+        {
+          "name": "_initial_training",
+          "line": 26
+        },
+        {
+          "name": "_write_csv",
+          "line": 51
+        },
+        {
+          "name": "_register",
+          "line": 61
+        },
+        {
+          "name": "_archive_derived",
+          "line": 66
+        },
+        {
+          "name": "_validate_proposal",
+          "line": 82
+        },
+        {
+          "name": "_plots",
+          "line": 99
+        },
+        {
+          "name": "_report",
+          "line": 120
+        },
+        {
+          "name": "run_fit",
+          "line": 152
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "acquisition",
+        "config",
+        "design",
+        "evaluator",
+        "geometry",
+        "polar",
+        "sampling",
+        "stages",
+        "surrogate"
+      ],
+      "normalized_lf_sha256": "4a7921427d129756fb89d7c4be7228afdd374c9f902af47952f10c9722f9e408",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/geometry.py",
+      "sha256": "df883ddfe88f0922bdba307ce3385e81c7909d9199c56ffa9f43617c0281372b",
+      "functions": [
+        {
+          "name": "_finite_real",
+          "line": 40
+        },
+        {
+          "name": "_parameters",
+          "line": 142
+        },
+        {
+          "name": "naca4_surfaces",
+          "line": 149
+        },
+        {
+          "name": "_cross",
+          "line": 181
+        },
+        {
+          "name": "check_geometry",
+          "line": 185
+        },
+        {
+          "name": "_airfoil_name",
+          "line": 250
+        },
+        {
+          "name": "generate_airfoil",
+          "line": 262
+        },
+        {
+          "name": "generate_from_config",
+          "line": 298
+        },
+        {
+          "name": "write_airfoil",
+          "line": 333
+        }
+      ],
+      "classes": [
+        {
+          "name": "GeometryError",
+          "line": 36,
+          "methods": []
+        },
+        {
+          "name": "GeometrySettings",
+          "line": 50,
+          "methods": [
+            {
+              "name": "from_mapping",
+              "line": 59
+            },
+            {
+              "name": "validate",
+              "line": 97
+            }
+          ]
+        },
+        {
+          "name": "GeometryChecks",
+          "line": 110,
+          "methods": []
+        },
+        {
+          "name": "GeometryResult",
+          "line": 122,
+          "methods": []
+        }
+      ],
+      "relative_imports": [
+        "design"
+      ],
+      "normalized_lf_sha256": "b04791f7e8d6276d730a8fa38bdfc1d32b4958427f0012f76d9083c15a959712",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/m2_cli.py",
+      "sha256": "4879543c1e314327e6fdda5593d1f108b86af7ef2b150bc65a469a4e1ce5f6a9",
+      "functions": [
+        {
+          "name": "main",
+          "line": 14
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "baseline",
+        "doe",
+        "evaluator",
+        "stages"
+      ],
+      "normalized_lf_sha256": "4879543c1e314327e6fdda5593d1f108b86af7ef2b150bc65a469a4e1ce5f6a9",
+      "cli_arguments": [
+        {
+          "line": 16,
+          "flags": [
+            "--run-id"
+          ]
+        },
+        {
+          "line": 17,
+          "flags": [
+            "--resume"
+          ]
+        },
+        {
+          "line": 18,
+          "flags": [
+            "--review-eval-id"
+          ]
+        },
+        {
+          "line": 19,
+          "flags": [
+            "--review-decision"
+          ]
+        },
+        {
+          "line": 20,
+          "flags": [
+            "--review-reason"
+          ]
+        },
+        {
+          "line": 22,
+          "flags": [
+            "--stop-after"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/sbo/optimizer.py",
+      "sha256": "2d308dd019cfe4e653b7c90c2781cd623d2430ae0fb755e4d7312fcefed33db4",
+      "functions": [
+        {
+          "name": "_recovery_context",
+          "line": 33
+        },
+        {
+          "name": "validate_stopping",
+          "line": 55
+        },
+        {
+          "name": "stopping_decision",
+          "line": 71
+        },
+        {
+          "name": "_verified_data",
+          "line": 115
+        },
+        {
+          "name": "_register_model",
+          "line": 136
+        },
+        {
+          "name": "_ensure_model",
+          "line": 142
+        },
+        {
+          "name": "_best_plot",
+          "line": 213
+        },
+        {
+          "name": "_report",
+          "line": 228
+        },
+        {
+          "name": "run_optimize",
+          "line": 269
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "acquisition",
+        "config",
+        "design",
+        "evaluator",
+        "fitting",
+        "polar",
+        "sampling",
+        "stages",
+        "surrogate"
+      ],
+      "normalized_lf_sha256": "b2b26091d5ad5eae278c1fa492b26390a69656ee7507419e30ff18190df689ca",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/polar.py",
+      "sha256": "a156f2969359ba312b8538de9dd0e1aad449b98e5ff5669b50325ae67ead2ca7",
+      "functions": [
+        {
+          "name": "_finite",
+          "line": 54
+        },
+        {
+          "name": "_number",
+          "line": 60
+        },
+        {
+          "name": "_columns",
+          "line": 143
+        },
+        {
+          "name": "parse_polar_text",
+          "line": 147
+        },
+        {
+          "name": "parse_log_evidence",
+          "line": 236
+        },
+        {
+          "name": "_process_failure",
+          "line": 302
+        },
+        {
+          "name": "_within_cl",
+          "line": 310
+        },
+        {
+          "name": "validate_polar_text",
+          "line": 316
+        },
+        {
+          "name": "parse_polar_file",
+          "line": 383
+        },
+        {
+          "name": "parse_attempt",
+          "line": 408
+        }
+      ],
+      "classes": [
+        {
+          "name": "PolarConfigurationError",
+          "line": 50,
+          "methods": []
+        },
+        {
+          "name": "PolarSettings",
+          "line": 70,
+          "methods": [
+            {
+              "name": "from_config",
+              "line": 77
+            },
+            {
+              "name": "validate",
+              "line": 101
+            }
+          ]
+        },
+        {
+          "name": "ParseIssue",
+          "line": 110,
+          "methods": []
+        },
+        {
+          "name": "PolarRow",
+          "line": 118,
+          "methods": []
+        },
+        {
+          "name": "AerodynamicResult",
+          "line": 131,
+          "methods": []
+        },
+        {
+          "name": "PolarTable",
+          "line": 136,
+          "methods": []
+        },
+        {
+          "name": "SolveEvidence",
+          "line": 203,
+          "methods": []
+        },
+        {
+          "name": "_SolveBlock",
+          "line": 217,
+          "methods": [
+            {
+              "name": "freeze",
+              "line": 229
+            }
+          ]
+        },
+        {
+          "name": "PolarResult",
+          "line": 281,
+          "methods": [
+            {
+              "name": "usable_for_training",
+              "line": 294
+            },
+            {
+              "name": "to_dict",
+              "line": 297
+            }
+          ]
+        }
+      ],
+      "relative_imports": [],
+      "normalized_lf_sha256": "a156f2969359ba312b8538de9dd0e1aad449b98e5ff5669b50325ae67ead2ca7",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/protocol.py",
+      "sha256": "1a410d85a4eeea548901701eb9ee2544cd78b2decb051523c839d5ffa38ae196",
+      "functions": [
+        {
+          "name": "protocol_settings",
+          "line": 9
+        },
+        {
+          "name": "verify_protocol",
+          "line": 15
+        },
+        {
+          "name": "_validate_decisions",
+          "line": 45
+        },
+        {
+          "name": "freeze_protocol",
+          "line": 56
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "config",
+        "design",
+        "surrogate"
+      ],
+      "normalized_lf_sha256": "9e6275f0ea8f192f65ad2919dedcdbc2a27c67305e2e0b741a8e5329b78dd733",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/records.py",
+      "sha256": "0964277d1160de0280b5c4573b28bdbc4aed455ce4849e57c2a1d03c8fbcb5ed",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BudgetExhausted",
+          "line": 8,
+          "methods": []
+        },
+        {
+          "name": "EvaluationResult",
+          "line": 13,
+          "methods": [
+            {
+              "name": "usable_for_training",
+              "line": 38
+            },
+            {
+              "name": "to_dict",
+              "line": 44
+            },
+            {
+              "name": "from_dict",
+              "line": 48
+            }
+          ]
+        }
+      ],
+      "relative_imports": [],
+      "normalized_lf_sha256": "d8df1d7927111ad9e7f8a4401f454190a79b3f38fba36458669fc8170b5a0fd1",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/reporting.py",
+      "sha256": "cd93b085328b16618934d9761827051ead548b8872c44254ed1197ec9c5332f0",
+      "functions": [
+        {
+          "name": "archive_artifacts",
+          "line": 19
+        },
+        {
+          "name": "verification_rows",
+          "line": 32
+        },
+        {
+          "name": "_verification_plot",
+          "line": 42
+        },
+        {
+          "name": "write_verification_artifacts",
+          "line": 72
+        },
+        {
+          "name": "_final_plot",
+          "line": 86
+        },
+        {
+          "name": "_recommendation",
+          "line": 132
+        },
+        {
+          "name": "_number",
+          "line": 162
+        },
+        {
+          "name": "_markdown",
+          "line": 166
+        },
+        {
+          "name": "run_report",
+          "line": 223
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "baseline",
+        "config",
+        "design",
+        "evaluator",
+        "fitting",
+        "geometry",
+        "stages",
+        "surrogate",
+        "verification"
+      ],
+      "normalized_lf_sha256": "287824072dffdfec8f6d3cc123375dbf205ada7b721dd0b84b5f056e47d03369",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/sampling.py",
+      "sha256": "c9c58c0652ffd973923ec93711afae34e48e146239715468e8f70a51c0c9216b",
+      "functions": [
+        {
+          "name": "_points",
+          "line": 17
+        },
+        {
+          "name": "_bounds",
+          "line": 30
+        },
+        {
+          "name": "normalize",
+          "line": 37
+        },
+        {
+          "name": "denormalize",
+          "line": 45
+        },
+        {
+          "name": "lhs",
+          "line": 53
+        },
+        {
+          "name": "sobol",
+          "line": 59
+        },
+        {
+          "name": "nearest_distances",
+          "line": 65
+        },
+        {
+          "name": "distance_filter",
+          "line": 71
+        },
+        {
+          "name": "maximin",
+          "line": 83
+        },
+        {
+          "name": "initial_plan",
+          "line": 95
+        },
+        {
+          "name": "replace_slot",
+          "line": 136
+        },
+        {
+          "name": "initial_mpt_plan",
+          "line": 148
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "design"
+      ],
+      "normalized_lf_sha256": "b14ecd6bf5da81c25eabc41958e330b16bf1dfa6f56e02a2868310f0b23fa090",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/screening.py",
+      "sha256": "c8c63dc01ec583a8fcaa3d40bc21c2178f70d507747b75e89d8a76cb418680e1",
+      "functions": [
+        {
+          "name": "screening_plan",
+          "line": 19
+        },
+        {
+          "name": "_plan_hash",
+          "line": 41
+        },
+        {
+          "name": "request_rows",
+          "line": 46
+        },
+        {
+          "name": "coverage",
+          "line": 80
+        },
+        {
+          "name": "export_requests",
+          "line": 102
+        },
+        {
+          "name": "_report",
+          "line": 122
+        },
+        {
+          "name": "run_screening",
+          "line": 144
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "config",
+        "design",
+        "evaluator",
+        "fitting",
+        "geometry",
+        "sampling",
+        "stages",
+        "surrogate"
+      ],
+      "normalized_lf_sha256": "4bb68c097c7db453f0826ece1c3c84223c341b2442637ef4b8e13c913934e13b",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/stages.py",
+      "sha256": "5624d0ddcaa728ccdeebbc5d4b1250b8a39d765b6ac5668f5b84a63dff396dba",
+      "functions": [
+        {
+          "name": "run_ownership",
+          "line": 23
+        },
+        {
+          "name": "prerequisites",
+          "line": 50
+        },
+        {
+          "name": "verify_receipt",
+          "line": 67
+        },
+        {
+          "name": "receipt",
+          "line": 74
+        },
+        {
+          "name": "update_manifest",
+          "line": 78
+        },
+        {
+          "name": "checkpoint_failure",
+          "line": 86
+        },
+        {
+          "name": "resolve_run",
+          "line": 95
+        }
+      ],
+      "classes": [
+        {
+          "name": "StageIncomplete",
+          "line": 16,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 17
+            }
+          ]
+        }
+      ],
+      "relative_imports": [
+        "config"
+      ],
+      "normalized_lf_sha256": "5624d0ddcaa728ccdeebbc5d4b1250b8a39d765b6ac5668f5b84a63dff396dba",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/store.py",
+      "sha256": "d5a11786ca402d9bd3e3186a56f5cfe43a0a69d16618f4be9e75da39fa2bb01c",
+      "functions": [
+        {
+          "name": "_now",
+          "line": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "SQLiteEvaluationStore",
+          "line": 20,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 24
+            },
+            {
+              "name": "close",
+              "line": 83
+            },
+            {
+              "name": "event",
+              "line": 86
+            },
+            {
+              "name": "register_design",
+              "line": 90
+            },
+            {
+              "name": "latest",
+              "line": 108
+            },
+            {
+              "name": "begin_evaluation",
+              "line": 117
+            },
+            {
+              "name": "budget_snapshot",
+              "line": 126
+            },
+            {
+              "name": "reserve_attempt",
+              "line": 143
+            },
+            {
+              "name": "record_launch",
+              "line": 173
+            },
+            {
+              "name": "finish_attempt",
+              "line": 191
+            },
+            {
+              "name": "finish_evaluation",
+              "line": 207
+            },
+            {
+              "name": "get_result",
+              "line": 211
+            },
+            {
+              "name": "get_request",
+              "line": 215
+            },
+            {
+              "name": "has_evaluation",
+              "line": 221
+            },
+            {
+              "name": "review_accepted",
+              "line": 224
+            },
+            {
+              "name": "save_review",
+              "line": 227
+            },
+            {
+              "name": "unfinished",
+              "line": 241
+            },
+            {
+              "name": "attempt_rows",
+              "line": 245
+            },
+            {
+              "name": "stage",
+              "line": 249
+            },
+            {
+              "name": "save_stage",
+              "line": 253
+            },
+            {
+              "name": "write_checkpoint",
+              "line": 269
+            },
+            {
+              "name": "training_data",
+              "line": 277
+            },
+            {
+              "name": "final_holdout_data",
+              "line": 281
+            },
+            {
+              "name": "exclusion_coordinates",
+              "line": 294
+            },
+            {
+              "name": "model",
+              "line": 299
+            },
+            {
+              "name": "save_model_record",
+              "line": 307
+            },
+            {
+              "name": "holdout_coordinates",
+              "line": 331
+            },
+            {
+              "name": "_dataset",
+              "line": 335
+            },
+            {
+              "name": "export_csv",
+              "line": 361
+            }
+          ]
+        }
+      ],
+      "relative_imports": [
+        "config",
+        "design",
+        "records",
+        "surrogate",
+        "xfoil_runner"
+      ],
+      "normalized_lf_sha256": "69ca28b7715db7c61c2d5fad8ec3a1dc150a0ea2d9c7300bd1855e8b9ae073da",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/surrogate.py",
+      "sha256": "d28e2eb46ae119a165f769d25e7efb094e909048c5ce68c029f2bc1ed609f671",
+      "functions": [
+        {
+          "name": "digest",
+          "line": 39
+        },
+        {
+          "name": "prepare_training_data",
+          "line": 54
+        },
+        {
+          "name": "validate_gp_settings",
+          "line": 97
+        },
+        {
+          "name": "library_versions",
+          "line": 123
+        },
+        {
+          "name": "fit_gp",
+          "line": 160
+        },
+        {
+          "name": "loo_cv",
+          "line": 207
+        },
+        {
+          "name": "save_model",
+          "line": 259
+        },
+        {
+          "name": "load_model",
+          "line": 278
+        }
+      ],
+      "classes": [
+        {
+          "name": "SurrogateFitError",
+          "line": 32,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 34
+            }
+          ]
+        },
+        {
+          "name": "TrainingData",
+          "line": 44,
+          "methods": []
+        },
+        {
+          "name": "SurrogateModel",
+          "line": 129,
+          "methods": [
+            {
+              "name": "x_train",
+              "line": 139
+            },
+            {
+              "name": "predict_normalized",
+              "line": 142
+            },
+            {
+              "name": "predict",
+              "line": 156
+            }
+          ]
+        }
+      ],
+      "relative_imports": [
+        "config",
+        "design",
+        "sampling"
+      ],
+      "normalized_lf_sha256": "0c6c7383d73964b4b45aaac7c5b3ac1fe4365c1190d6e436fb4d8ad218f9189d",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/verification.py",
+      "sha256": "7a8b02c98d4e4691cfc6ad07090130c30b087432d4fa6073f3637304174cebd7",
+      "functions": [
+        {
+          "name": "holdout_metrics",
+          "line": 29
+        },
+        {
+          "name": "shape_quality",
+          "line": 66
+        },
+        {
+          "name": "certify",
+          "line": 90
+        },
+        {
+          "name": "_policy",
+          "line": 116
+        },
+        {
+          "name": "_context",
+          "line": 133
+        },
+        {
+          "name": "_audit",
+          "line": 164
+        },
+        {
+          "name": "_validate_slots",
+          "line": 177
+        },
+        {
+          "name": "_holdout",
+          "line": 185
+        },
+        {
+          "name": "verification_summary",
+          "line": 209
+        },
+        {
+          "name": "run_verify",
+          "line": 246
+        }
+      ],
+      "classes": [],
+      "relative_imports": [
+        "baseline",
+        "config",
+        "design",
+        "evaluator",
+        "geometry",
+        "optimizer",
+        "polar",
+        "reporting",
+        "stages",
+        "surrogate"
+      ],
+      "normalized_lf_sha256": "f5915bed6689539279e00cd073bbe7c4faa9ffd7f5064c0264d65dad267b2133",
+      "cli_arguments": []
+    },
+    {
+      "path": "src/sbo/xfoil_runner.py",
+      "sha256": "8fea343b3e441671a30e13e4d636ec62b512ae5be66860a78d033db7489a0f39",
+      "functions": [
+        {
+          "name": "_keys",
+          "line": 44
+        },
+        {
+          "name": "_real",
+          "line": 53
+        },
+        {
+          "name": "_integer",
+          "line": 59
+        },
+        {
+          "name": "build_session",
+          "line": 175
+        },
+        {
+          "name": "_json_write",
+          "line": 251
+        },
+        {
+          "name": "_solver_diagnostics",
+          "line": 257
+        },
+        {
+          "name": "_remember_children",
+          "line": 340
+        },
+        {
+          "name": "_cleanup",
+          "line": 348
+        },
+        {
+          "name": "run_xfoil",
+          "line": 393
+        }
+      ],
+      "classes": [
+        {
+          "name": "XfoilConfigurationError",
+          "line": 40,
+          "methods": []
+        },
+        {
+          "name": "XfoilSettings",
+          "line": 66,
+          "methods": [
+            {
+              "name": "from_config",
+              "line": 89
+            },
+            {
+              "name": "validate",
+              "line": 138
+            }
+          ]
+        },
+        {
+          "name": "LaunchEvent",
+          "line": 199,
+          "methods": []
+        },
+        {
+          "name": "XfoilAttemptResult",
+          "line": 208,
+          "methods": [
+            {
+              "name": "completed_normally",
+              "line": 243
+            },
+            {
+              "name": "to_dict",
+              "line": 247
+            }
+          ]
+        },
+        {
+          "name": "_WindowsJob",
+          "line": 272,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 275
+            },
+            {
+              "name": "assign",
+              "line": 318
+            },
+            {
+              "name": "terminate",
+              "line": 329
+            },
+            {
+              "name": "close",
+              "line": 334
+            }
+          ]
+        }
+      ],
+      "relative_imports": [],
+      "normalized_lf_sha256": "8fea343b3e441671a30e13e4d636ec62b512ae5be66860a78d033db7489a0f39",
+      "cli_arguments": []
+    },
+    {
+      "path": "scripts/01_preflight.py",
+      "sha256": "835d484d5a73c43019c1e93e298cad2dc04c97581f1e0e1128e646057fa8b296",
+      "functions": [
+        {
+          "name": "check_environment",
+          "line": 32
+        },
+        {
+          "name": "probe_environment",
+          "line": 91
+        },
+        {
+          "name": "export_environment_lock",
+          "line": 133
+        },
+        {
+          "name": "main",
+          "line": 167
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "ee686405761472a37e27162c752e723cc474a8e1be3770656f4d03c3fef9b3cf",
+      "cli_arguments": [
+        {
+          "line": 169,
+          "flags": [
+            "--config"
+          ]
+        },
+        {
+          "line": 170,
+          "flags": [
+            "--run-id"
+          ]
+        },
+        {
+          "line": 171,
+          "flags": [
+            "--dependency-probe"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/02_baseline.py",
+      "sha256": "e6298c8055cb63310149f9941247ebf1a5dd598046d603bc97ccdf4114abcc92",
+      "functions": [],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "e6298c8055cb63310149f9941247ebf1a5dd598046d603bc97ccdf4114abcc92",
+      "cli_arguments": []
+    },
+    {
+      "path": "scripts/03_doe.py",
+      "sha256": "aec336f83f7fefaf609bca667193324e72575de14f1b20129bd690839c4e5629",
+      "functions": [],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "aec336f83f7fefaf609bca667193324e72575de14f1b20129bd690839c4e5629",
+      "cli_arguments": []
+    },
+    {
+      "path": "scripts/04_fit.py",
+      "sha256": "645a87ab76ff25f1d124b6c48c0d5ca9aad0f0bfd7009e2c0b41e51c0a9e89c7",
+      "functions": [
+        {
+          "name": "main",
+          "line": 14
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "645a87ab76ff25f1d124b6c48c0d5ca9aad0f0bfd7009e2c0b41e51c0a9e89c7",
+      "cli_arguments": [
+        {
+          "line": 16,
+          "flags": [
+            "--run-id"
+          ]
+        },
+        {
+          "line": 17,
+          "flags": [
+            "--resume"
+          ]
+        },
+        {
+          "line": 18,
+          "flags": [
+            "--stop-after-folds"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/05_optimize.py",
+      "sha256": "2a459db2f986624f15cb14d61477139fd9e9a008f5a326b099b4b08940d82e1a",
+      "functions": [
+        {
+          "name": "main",
+          "line": 15
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "2a459db2f986624f15cb14d61477139fd9e9a008f5a326b099b4b08940d82e1a",
+      "cli_arguments": [
+        {
+          "line": 17,
+          "flags": [
+            "--run-id"
+          ]
+        },
+        {
+          "line": 18,
+          "flags": [
+            "--resume"
+          ]
+        },
+        {
+          "line": 19,
+          "flags": [
+            "--stop-after-evaluations"
+          ]
+        },
+        {
+          "line": 20,
+          "flags": [
+            "--review-eval-id"
+          ]
+        },
+        {
+          "line": 21,
+          "flags": [
+            "--review-decision"
+          ]
+        },
+        {
+          "line": 22,
+          "flags": [
+            "--review-reason"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/06_verify.py",
+      "sha256": "9899ceb54a975845539b984b99e7b689b3a08798fbf798e4e0056aaa5b2b35e3",
+      "functions": [
+        {
+          "name": "main",
+          "line": 15
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "9899ceb54a975845539b984b99e7b689b3a08798fbf798e4e0056aaa5b2b35e3",
+      "cli_arguments": [
+        {
+          "line": 17,
+          "flags": [
+            "--run-id"
+          ]
+        },
+        {
+          "line": 18,
+          "flags": [
+            "--resume"
+          ]
+        },
+        {
+          "line": 19,
+          "flags": [
+            "--stop-after-evaluations"
+          ]
+        },
+        {
+          "line": 20,
+          "flags": [
+            "--review-eval-id"
+          ]
+        },
+        {
+          "line": 21,
+          "flags": [
+            "--review-decision"
+          ]
+        },
+        {
+          "line": 22,
+          "flags": [
+            "--review-reason"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/07_report.py",
+      "sha256": "2e14d131a3bc153077d738ad8672bcf5d4660d26277dbf587b93147b6a384b45",
+      "functions": [
+        {
+          "name": "main",
+          "line": 14
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "2e14d131a3bc153077d738ad8672bcf5d4660d26277dbf587b93147b6a384b45",
+      "cli_arguments": [
+        {
+          "line": 16,
+          "flags": [
+            "--run-id"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/08_screen_domain.py",
+      "sha256": "9e704cf9a8534f21732ecf4ad4a779594a11f67f77afe7f84c2e7a08780a5a05",
+      "functions": [
+        {
+          "name": "main",
+          "line": 16
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "9e704cf9a8534f21732ecf4ad4a779594a11f67f77afe7f84c2e7a08780a5a05",
+      "cli_arguments": [
+        {
+          "line": 18,
+          "flags": [
+            "--config"
+          ]
+        },
+        {
+          "line": 19,
+          "flags": [
+            "--run-id"
+          ]
+        },
+        {
+          "line": 20,
+          "flags": [
+            "--resume"
+          ]
+        },
+        {
+          "line": 21,
+          "flags": [
+            "--stop-after"
+          ]
+        },
+        {
+          "line": 22,
+          "flags": [
+            "--review-eval-id"
+          ]
+        },
+        {
+          "line": 23,
+          "flags": [
+            "--review-decision"
+          ]
+        },
+        {
+          "line": 24,
+          "flags": [
+            "--review-reason"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "1769e8472fd7ad9fe3d865905e59e717fb1b1db959498fb46d34c9894b0b03ab",
+      "functions": [
+        {
+          "name": "pytest_configure",
+          "line": 1
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "1769e8472fd7ad9fe3d865905e59e717fb1b1db959498fb46d34c9894b0b03ab",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_config.py",
+      "sha256": "4eff9cb41d536f961077870f5526ceda7afd5dd1d87276673dbb541677301ca0",
+      "functions": [
+        {
+          "name": "data",
+          "line": 14
+        },
+        {
+          "name": "test_strict_schema",
+          "line": 19
+        },
+        {
+          "name": "test_freeze_is_immutable_and_copy_is_independent",
+          "line": 28
+        },
+        {
+          "name": "test_duplicate_keys_and_existing_run_are_rejected",
+          "line": 40
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "4eff9cb41d536f961077870f5526ceda7afd5dd1d87276673dbb541677301ca0",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_design_mpt.py",
+      "sha256": "b08d3e6a923969033fdab650344774b3cfc1825f3065bad79cb2b8c35c5818a2",
+      "functions": [
+        {
+          "name": "mpt_config",
+          "line": 17
+        },
+        {
+          "name": "test_symmetric_identity_preserves_request",
+          "line": 21
+        },
+        {
+          "name": "test_mpt_roundtrip_and_empty_shape",
+          "line": 34
+        },
+        {
+          "name": "test_invalid_mpt_rejected",
+          "line": 44
+        },
+        {
+          "name": "test_wide_corners_have_finite_geometry_or_explicit_failure",
+          "line": 49
+        },
+        {
+          "name": "test_v2_strict_schema",
+          "line": 60
+        },
+        {
+          "name": "test_identity_independent_of_model_and_seed",
+          "line": 73
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "8a0cc2eeb7c6f0c212368024c61fd1d1dc64a88ddcf7d7a79884fc25421add7f",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_evaluator.py",
+      "sha256": "b2a267e3310913e849d2b634a9b2b2f4277c418f3cfa471b3ab2fcc277307fc4",
+      "functions": [
+        {
+          "name": "lab",
+          "line": 24
+        },
+        {
+          "name": "make_run",
+          "line": 32
+        },
+        {
+          "name": "solver",
+          "line": 41
+        },
+        {
+          "name": "test_success_cache_and_persistent_budget",
+          "line": 95
+        },
+        {
+          "name": "test_failure_retries_once_with_same_physics",
+          "line": 110
+        },
+        {
+          "name": "test_two_failures_never_fill_penalty_or_repeat_again",
+          "line": 126
+        },
+        {
+          "name": "test_review_stops_without_retry_and_is_not_cache_success",
+          "line": 139
+        },
+        {
+          "name": "test_final_reserve_blocks_retry_before_spawn",
+          "line": 152
+        },
+        {
+          "name": "test_distinct_design_cap_and_verification_exclusion",
+          "line": 163
+        },
+        {
+          "name": "test_verification_bypasses_cache_without_poisoning_standard",
+          "line": 175
+        },
+        {
+          "name": "test_cache_revalidates_artifacts_and_never_reruns_silently",
+          "line": 185
+        },
+        {
+          "name": "test_explicit_reserved_budget_is_only_for_final_verification",
+          "line": 197
+        },
+        {
+          "name": "test_holdout_label_never_becomes_training_or_changes_split",
+          "line": 208
+        },
+        {
+          "name": "test_internal_error_preserves_launch_and_stops",
+          "line": 217
+        },
+        {
+          "name": "test_launch_failure_does_not_charge_a_launch",
+          "line": 229
+        },
+        {
+          "name": "test_no_implicit_defaults_for_invalid_design_or_changed_frozen_config",
+          "line": 239
+        },
+        {
+          "name": "test_missing_cached_cp_requires_independent_verification",
+          "line": 249
+        },
+        {
+          "name": "test_cache_key_covers_full_precision_fidelity_and_solver",
+          "line": 258
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "b2a267e3310913e849d2b634a9b2b2f4277c418f3cfa471b3ab2fcc277307fc4",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_evaluator_integration.py",
+      "sha256": "59e8680198ce1b8f719dc0071fcf95994db8b345b13805eb6bf33d9ba2cec5ef",
+      "functions": [
+        {
+          "name": "real_runs",
+          "line": 18
+        },
+        {
+          "name": "test_actual_baseline_cache_and_independent_verification",
+          "line": 39
+        },
+        {
+          "name": "test_actual_unconverged_first_attempt_is_recovered_once",
+          "line": 56
+        },
+        {
+          "name": "test_actual_continuous_holdout_is_not_a_training_point",
+          "line": 70
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "59e8680198ce1b8f719dc0071fcf95994db8b345b13805eb6bf33d9ba2cec5ef",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_geometry.py",
+      "sha256": "ff66d7ce4eff87180d2736c0877ebdc56df75a7d7863e325ea39330f8c4fd597",
+      "functions": [
+        {
+          "name": "config",
+          "line": 23
+        },
+        {
+          "name": "export_dir",
+          "line": 28
+        },
+        {
+          "name": "test_point_count_order_and_finite_te",
+          "line": 42
+        },
+        {
+          "name": "test_no_clipping_or_false_monotonicity_rejection",
+          "line": 56
+        },
+        {
+          "name": "test_analytic_camber_and_normal_offset",
+          "line": 64
+        },
+        {
+          "name": "test_symmetric_limit",
+          "line": 78
+        },
+        {
+          "name": "test_continuous_parameters_and_hash_identity",
+          "line": 87
+        },
+        {
+          "name": "test_export_roundtrip_and_immutable_coordinates",
+          "line": 100
+        },
+        {
+          "name": "test_invalid_designs_fail",
+          "line": 118
+        },
+        {
+          "name": "test_invalid_or_unsupported_settings_fail",
+          "line": 131
+        },
+        {
+          "name": "test_missing_settings_fail",
+          "line": 137
+        },
+        {
+          "name": "test_invalid_contours_are_reported",
+          "line": 151
+        },
+        {
+          "name": "test_nearby_separate_edges_are_not_intersections",
+          "line": 157
+        },
+        {
+          "name": "test_implicit_closing_segment_is_checked",
+          "line": 163
+        },
+        {
+          "name": "test_seeded_interior_designs",
+          "line": 169
+        },
+        {
+          "name": "test_uiuc_independent_reference",
+          "line": 176
+        },
+        {
+          "name": "test_variable_order_and_fixed_thickness",
+          "line": 194
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "ff66d7ce4eff87180d2736c0877ebdc56df75a7d7863e325ea39330f8c4fd597",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_m2.py",
+      "sha256": "a95480fdfc6d53e626f2f948b2203ae2f6749c6cd3c6bf5632bcfdac52158e0a",
+      "functions": [
+        {
+          "name": "ready_run",
+          "line": 24
+        },
+        {
+          "name": "test_seeded_lhs_sobol_and_normalization",
+          "line": 36
+        },
+        {
+          "name": "test_plan_reserves_holdout_and_replacements_restore_rng",
+          "line": 51
+        },
+        {
+          "name": "test_distance_excludes_failed_reserved_and_each_accepted_candidate",
+          "line": 65
+        },
+        {
+          "name": "test_m1_ledger_migrates_without_reset",
+          "line": 72
+        },
+        {
+          "name": "test_completed_process_crash_gap_imports_without_launch",
+          "line": 86
+        },
+        {
+          "name": "test_dead_interrupted_attempt_uses_only_remaining_retry",
+          "line": 106
+        },
+        {
+          "name": "test_live_solver_identity_blocks_resume",
+          "line": 125
+        },
+        {
+          "name": "test_resume_rejects_changed_request_and_budget_is_not_reset",
+          "line": 139
+        },
+        {
+          "name": "test_store_exports_null_failures_and_separates_holdout",
+          "line": 155
+        },
+        {
+          "name": "test_explicit_review_event_controls_training",
+          "line": 174
+        },
+        {
+          "name": "test_stage_ownership_blocks_concurrent_runner",
+          "line": 188
+        },
+        {
+          "name": "test_stage_prerequisites_and_reference",
+          "line": 198
+        },
+        {
+          "name": "test_doe_resume_matches_uninterrupted_with_failed_replacement",
+          "line": 206
+        },
+        {
+          "name": "test_doe_budget_stops_with_incomplete_quota",
+          "line": 236
+        },
+        {
+          "name": "test_doe_review_stops_then_explicit_reject_replaces",
+          "line": 247
+        },
+        {
+          "name": "test_doe_launch_failure_does_not_replace_forever",
+          "line": 261
+        },
+        {
+          "name": "test_recovery_refuses_changed_committed_output",
+          "line": 273
+        },
+        {
+          "name": "test_initial_plan_excludes_existing_failed_coordinates",
+          "line": 284
+        },
+        {
+          "name": "test_keyboard_interrupt_cannot_start_a_fresh_attempt_budget",
+          "line": 293
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "a95480fdfc6d53e626f2f948b2203ae2f6749c6cd3c6bf5632bcfdac52158e0a",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_m2_integration.py",
+      "sha256": "e6907690762b5eb891d844d99efb8702e4c522ba312ce7cfaf66b2e54e55c9e4",
+      "functions": [
+        {
+          "name": "test_actual_hard_exit_and_remaining_attempt_recovery",
+          "line": 18
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "e6907690762b5eb891d844d99efb8702e4c522ba312ce7cfaf66b2e54e55c9e4",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_m3_integration.py",
+      "sha256": "250e3477b9b87e18f698b16422afd264d7b99c7f1e9b5a6680111ddf135ea579",
+      "functions": [
+        {
+          "name": "test_real_training_model_and_cross_process_fold_resume",
+          "line": 26
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "250e3477b9b87e18f698b16422afd264d7b99c7f1e9b5a6680111ddf135ea579",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_m3_stage.py",
+      "sha256": "1dfcc9194c95dcc45124f5837bf605ac79ce5b6fdf9ad6a7d9d1834b52540521",
+      "functions": [
+        {
+          "name": "ready",
+          "line": 20
+        },
+        {
+          "name": "test_m3_stage_does_not_read_holdout_labels_or_launch_solver",
+          "line": 45
+        },
+        {
+          "name": "test_fold_resume_reuses_model_and_completed_folds",
+          "line": 94
+        },
+        {
+          "name": "test_changed_model_requires_resume_and_is_rebuilt_from_same_training",
+          "line": 116
+        },
+        {
+          "name": "test_raw_training_damage_blocks_rebuild",
+          "line": 131
+        },
+        {
+          "name": "test_database_label_change_cannot_replace_solver_evidence",
+          "line": 142
+        },
+        {
+          "name": "test_model_registry_rejects_identity_reuse_for_other_training",
+          "line": 153
+        },
+        {
+          "name": "test_failed_fit_does_not_open_sealed_dataset",
+          "line": 164
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "1dfcc9194c95dcc45124f5837bf605ac79ce5b6fdf9ad6a7d9d1834b52540521",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_mpt_integration.py",
+      "sha256": "427c794614be5567e5b2bf38f57241debc9c78685da3ba3e19e55a185afbfe04",
+      "functions": [
+        {
+          "name": "test_real_mpt_symmetric_cache_and_variable_thickness",
+          "line": 17
+        },
+        {
+          "name": "test_real_mpt_hard_exit_before_evaluation_commit",
+          "line": 29
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "427c794614be5567e5b2bf38f57241debc9c78685da3ba3e19e55a185afbfe04",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_mpt_optimization.py",
+      "sha256": "54bf59323236b29c5a8e4df995c4d536d1079ff36d6f2b0ae7580292ff6ef99c",
+      "functions": [
+        {
+          "name": "test_pool_canonical_faces_and_symmetric_boundary",
+          "line": 25
+        },
+        {
+          "name": "test_three_dimensional_original_scale_and_loo",
+          "line": 35
+        },
+        {
+          "name": "test_zero_and_insufficient_fixed_test_evidence",
+          "line": 65
+        },
+        {
+          "name": "test_full_mpt_loop_freeze_and_report",
+          "line": 73
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "bab8054832e321b5df1a9d65cb3ff7dd3a9b52b55708fe638e81306e21919a9c",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_mpt_pipeline.py",
+      "sha256": "fa63ad813d7b6a561700b592ff6dc5ea4e4fbd0d64e59ee7538a4a993e2d02f9",
+      "functions": [
+        {
+          "name": "make_mpt_run",
+          "line": 17
+        },
+        {
+          "name": "ready_mpt_run",
+          "line": 26
+        },
+        {
+          "name": "test_symmetric_cache_and_request_audit",
+          "line": 37
+        },
+        {
+          "name": "test_crash_after_commit_resumes_same_mpt_without_launch",
+          "line": 53
+        },
+        {
+          "name": "test_crash_between_attempt_and_evaluation_commit",
+          "line": 64
+        },
+        {
+          "name": "test_sequential_retry_launch_hard_cap",
+          "line": 81
+        },
+        {
+          "name": "test_geometry_failure_is_persisted_without_launch_and_resumes",
+          "line": 91
+        },
+        {
+          "name": "test_fixed_test_failure_retained_across_resume",
+          "line": 105
+        },
+        {
+          "name": "test_screening_fixed_plan_and_resume",
+          "line": 130
+        },
+        {
+          "name": "test_review_pauses_pilot_without_replacing_request",
+          "line": 147
+        },
+        {
+          "name": "test_training_request_cap_does_not_generate_extra_proposal",
+          "line": 166
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "66d1d8aa50432620e6889bd82c19c9ba5df8bd213e35f0bc54f54469bf92f4ce",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_mpt_protocol.py",
+      "sha256": "9c24a8ea37d343c26fda3072c75cac25ca0af4ed8b899897e74993f79d171657",
+      "functions": [
+        {
+          "name": "decisions",
+          "line": 11
+        },
+        {
+          "name": "test_formal_protocol_requires_completed_pilot",
+          "line": 16
+        },
+        {
+          "name": "test_formal_protocol_hash_and_settings_immutable",
+          "line": 25
+        },
+        {
+          "name": "test_protocol_revision_retains_original_pilot_and_run",
+          "line": 40
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "9c24a8ea37d343c26fda3072c75cac25ca0af4ed8b899897e74993f79d171657",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_mpt_recovery.py",
+      "sha256": "7750b08cf9a76705bd2af6d59f878bbef9b4f8eb06f0154f75a44f3198543cc0",
+      "functions": [
+        {
+          "name": "recovery_config",
+          "line": 18
+        },
+        {
+          "name": "test_recovery_schema_strict",
+          "line": 36
+        },
+        {
+          "name": "test_recovery_is_deterministic_original_ei_and_excludes_reserved",
+          "line": 43
+        },
+        {
+          "name": "test_recovery_chain_resumes_and_is_bounded",
+          "line": 66
+        },
+        {
+          "name": "test_exhausted_recovery_returns_to_global_pool",
+          "line": 85
+        }
+      ],
+      "classes": [
+        {
+          "name": "Predictor",
+          "line": 26,
+          "methods": [
+            {
+              "name": "predict_normalized",
+              "line": 29
+            }
+          ]
+        }
+      ],
+      "relative_imports": [],
+      "normalized_lf_sha256": "7750b08cf9a76705bd2af6d59f878bbef9b4f8eb06f0154f75a44f3198543cc0",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_optimizer.py",
+      "sha256": "51764169424ca848890c1b72359aa05efe60e4844e9fe4a149a1eee4552161f6",
+      "functions": [
+        {
+          "name": "config",
+          "line": 19
+        },
+        {
+          "name": "budget",
+          "line": 23
+        },
+        {
+          "name": "test_m5_final_model_damage_stops_before_refit_or_file_write",
+          "line": 29
+        },
+        {
+          "name": "history",
+          "line": 47
+        },
+        {
+          "name": "test_failure_window_uses_design_outcome_not_retry_attempt",
+          "line": 56
+        },
+        {
+          "name": "test_consecutive_failure_and_incomplete_window",
+          "line": 65
+        },
+        {
+          "name": "test_convergence_requires_min_count_and_both_conditions",
+          "line": 74
+        },
+        {
+          "name": "test_hard_budgets_protect_final_reserve",
+          "line": 88
+        },
+        {
+          "name": "test_success_limit_and_planned_valid_cap",
+          "line": 94
+        },
+        {
+          "name": "ready",
+          "line": 102
+        },
+        {
+          "name": "test_success_updates_training_model_and_does_not_open_sealed_labels",
+          "line": 131
+        },
+        {
+          "name": "test_retry_success_counts_once_and_terminal_failure_is_null",
+          "line": 164
+        },
+        {
+          "name": "test_consecutive_failure_stops_without_infinite_replacements",
+          "line": 177
+        },
+        {
+          "name": "test_model_boundary_resume_preserves_history_and_budget",
+          "line": 186
+        },
+        {
+          "name": "test_completed_evaluation_crash_gap_is_committed_once",
+          "line": 204
+        },
+        {
+          "name": "test_explicit_review_controls_success_and_replacement",
+          "line": 231
+        },
+        {
+          "name": "test_launch_failure_is_systemic_stop",
+          "line": 245
+        },
+        {
+          "name": "test_final_reserve_stops_before_any_new_launch",
+          "line": 253
+        },
+        {
+          "name": "test_completed_model_damage_rebuilds_without_new_solver_calls",
+          "line": 261
+        },
+        {
+          "name": "test_raw_sequential_source_damage_cannot_be_hidden_by_retraining",
+          "line": 279
+        },
+        {
+          "name": "test_completed_stage_keeps_budget_snapshot_after_later_verification",
+          "line": 291
+        },
+        {
+          "name": "test_iteration_counter_and_seed_follow_frozen_start",
+          "line": 301
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "51764169424ca848890c1b72359aa05efe60e4844e9fe4a149a1eee4552161f6",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_optimizer_integration.py",
+      "sha256": "87aef45bf4ace939053db0910971655d71088ea2ed450f9452777af2735b4462",
+      "functions": [
+        {
+          "name": "test_actual_closed_loop_recovers_evaluation_commit_before_history",
+          "line": 22
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "87aef45bf4ace939053db0910971655d71088ea2ed450f9452777af2735b4462",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_polar.py",
+      "sha256": "d37c3cedbe148024e343205de96df0821793e27a425f7f97ee3656eb2226450a",
+      "functions": [
+        {
+          "name": "config",
+          "line": 27
+        },
+        {
+          "name": "settings",
+          "line": 32
+        },
+        {
+          "name": "lab",
+          "line": 37
+        },
+        {
+          "name": "_polar",
+          "line": 47
+        },
+        {
+          "name": "_log",
+          "line": 51
+        },
+        {
+          "name": "_validate",
+          "line": 62
+        },
+        {
+          "name": "test_header_positions_are_not_fixed",
+          "line": 76
+        },
+        {
+          "name": "test_reordered_columns_extra_column_and_scalar_metadata",
+          "line": 83
+        },
+        {
+          "name": "test_fortran_d_exponents_and_signed_decimals",
+          "line": 90
+        },
+        {
+          "name": "test_target_row_is_not_blindly_last",
+          "line": 95
+        },
+        {
+          "name": "test_invalid_tables_are_rejected",
+          "line": 116
+        },
+        {
+          "name": "test_nonfinite_or_damaged_required_values_never_escape",
+          "line": 123
+        },
+        {
+          "name": "test_known_damaged_nontarget_row_is_diagnostic_only",
+          "line": 131
+        },
+        {
+          "name": "test_cl_tolerance_is_inclusive",
+          "line": 139
+        },
+        {
+          "name": "test_process_failure_overrides_valid_old_output",
+          "line": 150
+        },
+        {
+          "name": "test_target_evidence_is_required_and_bound_to_polar",
+          "line": 170
+        },
+        {
+          "name": "test_early_continuation_failure_and_iteration_warnings_allow_final_success",
+          "line": 175
+        },
+        {
+          "name": "test_later_failed_target_cannot_reuse_earlier_saved_point",
+          "line": 182
+        },
+        {
+          "name": "test_new_alpha_never_reuses_prior_iteration_drag",
+          "line": 187
+        },
+        {
+          "name": "test_save_marker_must_follow_the_latest_solution",
+          "line": 193
+        },
+        {
+          "name": "test_stderr_is_checked_without_rejecting_every_warning",
+          "line": 204
+        },
+        {
+          "name": "test_review_flags_are_not_training_labels",
+          "line": 210
+        },
+        {
+          "name": "test_optional_columns_and_transition_checks",
+          "line": 217
+        },
+        {
+          "name": "test_invalid_settings_fail",
+          "line": 228
+        },
+        {
+          "name": "test_configuration_cannot_disable_acceptance_checks",
+          "line": 233
+        },
+        {
+          "name": "test_real_archived_fixtures",
+          "line": 240
+        },
+        {
+          "name": "_copy_attempt",
+          "line": 257
+        },
+        {
+          "name": "test_runner_adapter_binds_current_attempt_inputs",
+          "line": 273
+        },
+        {
+          "name": "test_runner_adapter_rejects_mixed_paths_and_target",
+          "line": 280
+        },
+        {
+          "name": "test_missing_files_and_failed_process_remain_distinct",
+          "line": 289
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "d37c3cedbe148024e343205de96df0821793e27a425f7f97ee3656eb2226450a",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_preflight_lock.py",
+      "sha256": "29d01a951f0d40aaba7a9eab93e4f9720b732626fa5f60d90bf5e9121eaefb50",
+      "functions": [
+        {
+          "name": "test_split_conda_pip_lock_fallback",
+          "line": 9
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "29d01a951f0d40aaba7a9eab93e4f9720b732626fa5f60d90bf5e9121eaefb50",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_surrogate_acquisition.py",
+      "sha256": "b8c030feecb10d774e67a5e5b3198bd702249134ac5e1061dafcec723864f0d3",
+      "functions": [
+        {
+          "name": "config",
+          "line": 24
+        },
+        {
+          "name": "records",
+          "line": 30
+        },
+        {
+          "name": "test_invalid_or_leaking_training_record_is_rejected",
+          "line": 43
+        },
+        {
+          "name": "test_duplicate_identity_and_coordinates_are_rejected",
+          "line": 50
+        },
+        {
+          "name": "test_fixed_bounds_original_cd_mean_and_std",
+          "line": 59
+        },
+        {
+          "name": "test_cholesky_only_regularization_fallback_records_warnings",
+          "line": 78
+        },
+        {
+          "name": "test_failed_regularization_schedule_and_no_fallback_for_other_errors",
+          "line": 96
+        },
+        {
+          "name": "test_every_loo_fold_refits_without_target_normalization_leak",
+          "line": 117
+        },
+        {
+          "name": "test_loo_resume_reuses_only_matching_fold_snapshots",
+          "line": 139
+        },
+        {
+          "name": "test_model_save_load_and_digest_before_unpickling",
+          "line": 158
+        },
+        {
+          "name": "test_minimizing_ei_direction_and_zero_sigma",
+          "line": 171
+        },
+        {
+          "name": "test_sobol_boundary_pool_fixed_iteration_seed",
+          "line": 201
+        },
+        {
+          "name": "test_pool_and_de_comparison_is_reproducible_and_unassessed",
+          "line": 209
+        },
+        {
+          "name": "test_exploration_fallbacks_ignore_labels_and_use_training_distance",
+          "line": 223
+        },
+        {
+          "name": "test_de_duplicate_is_discarded_and_valid_pool_wins",
+          "line": 236
+        },
+        {
+          "name": "test_no_valid_distance_candidate_stops",
+          "line": 245
+        },
+        {
+          "name": "test_mutated_training_snapshot_cannot_be_used_for_loo",
+          "line": 253
+        }
+      ],
+      "classes": [
+        {
+          "name": "ToyPredictor",
+          "line": 183,
+          "methods": [
+            {
+              "name": "__init__",
+              "line": 186
+            },
+            {
+              "name": "predict_normalized",
+              "line": 189
+            }
+          ]
+        }
+      ],
+      "relative_imports": [],
+      "normalized_lf_sha256": "b8c030feecb10d774e67a5e5b3198bd702249134ac5e1061dafcec723864f0d3",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_verification.py",
+      "sha256": "88e7665b7a44b2103d61a70f916788df28b47af6c58e52a09bd8f68c2a7ef3a1",
+      "functions": [
+        {
+          "name": "config",
+          "line": 21
+        },
+        {
+          "name": "aero",
+          "line": 25
+        },
+        {
+          "name": "pressure",
+          "line": 30
+        },
+        {
+          "name": "shape",
+          "line": 34
+        },
+        {
+          "name": "test_metrics_and_resolution_limited_r2",
+          "line": 39
+        },
+        {
+          "name": "test_invalid_metrics_never_serialize_nonfinite",
+          "line": 56
+        },
+        {
+          "name": "test_shape_quality_uses_all_three_differences_and_repeat",
+          "line": 61
+        },
+        {
+          "name": "test_same_fidelity_ranking_and_certification",
+          "line": 75
+        },
+        {
+          "name": "final_run",
+          "line": 93
+        },
+        {
+          "name": "test_holdout_opens_only_after_committed_model_candidate_freeze",
+          "line": 119
+        },
+        {
+          "name": "test_cross_stage_resume_and_derived_report_repair",
+          "line": 166
+        },
+        {
+          "name": "test_review_pauses_until_explicit_decision",
+          "line": 190
+        },
+        {
+          "name": "test_raw_evidence_damage_removes_stale_recommendation",
+          "line": 215
+        },
+        {
+          "name": "test_short_budget_stops_before_unsealing_or_launch",
+          "line": 231
+        },
+        {
+          "name": "test_incomplete_report_is_diagnostic_without_label_access",
+          "line": 251
+        },
+        {
+          "name": "test_poor_holdout_is_reported_without_refit_or_candidate_reselection",
+          "line": 260
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "070fa6f846fec58acfc0276c7c3667f427ad36d9618d832080007833c78700c3",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_verification_integration.py",
+      "sha256": "7892c8864798cb924e372b822e69eae101992184a5594884aba060604b94486c",
+      "functions": [
+        {
+          "name": "test_real_final_verification_recovers_commit_gap_and_certifies",
+          "line": 23
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "7892c8864798cb924e372b822e69eae101992184a5594884aba060604b94486c",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_xfoil_integration.py",
+      "sha256": "5cc2d25166657eb5c5671018f7b8778884443792226bb5f54d7edbb0ebc2ac7f",
+      "functions": [
+        {
+          "name": "_polar_rows",
+          "line": 23
+        },
+        {
+          "name": "real_solver",
+          "line": 41
+        },
+        {
+          "name": "test_five_consecutive_independent_calls",
+          "line": 89
+        },
+        {
+          "name": "test_verification_panel_counts",
+          "line": 102
+        },
+        {
+          "name": "test_fresh_process_continuation_attempt",
+          "line": 107
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "5cc2d25166657eb5c5671018f7b8778884443792226bb5f54d7edbb0ebc2ac7f",
+      "cli_arguments": []
+    },
+    {
+      "path": "tests/test_xfoil_runner.py",
+      "sha256": "e013d82e727056c57d060fe7a1d2a3471dc66cd91340d46340511c1792fdbc15",
+      "functions": [
+        {
+          "name": "config",
+          "line": 22
+        },
+        {
+          "name": "lab",
+          "line": 27
+        },
+        {
+          "name": "fake_process",
+          "line": 39
+        },
+        {
+          "name": "test_session_menu_blanks_and_fixed_physics",
+          "line": 52
+        },
+        {
+          "name": "test_retry_and_verification_change_only_allowed_settings",
+          "line": 61
+        },
+        {
+          "name": "test_invalid_settings_fail_before_creation",
+          "line": 81
+        },
+        {
+          "name": "test_missing_configuration_is_not_defaulted",
+          "line": 89
+        },
+        {
+          "name": "test_unknown_configuration_fields_are_rejected",
+          "line": 96
+        },
+        {
+          "name": "test_existing_attempt_directory_is_rejected",
+          "line": 107
+        },
+        {
+          "name": "test_lifecycle_and_streamed_logs",
+          "line": 124
+        },
+        {
+          "name": "_assert_gone",
+          "line": 145
+        },
+        {
+          "name": "test_child_processes_are_removed",
+          "line": 158
+        },
+        {
+          "name": "test_callback_failure_stops_process_and_preserves_audit",
+          "line": 171
+        },
+        {
+          "name": "test_launch_failure_has_no_launch_event",
+          "line": 188
+        }
+      ],
+      "classes": [],
+      "relative_imports": [],
+      "normalized_lf_sha256": "e013d82e727056c57d060fe7a1d2a3471dc66cd91340d46340511c1792fdbc15",
+      "cli_arguments": []
+    }
+  ]
+}

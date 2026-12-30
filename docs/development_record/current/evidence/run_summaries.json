@@ -1,0 +1,3473 @@
+{
+  "historical_evidence_only": true,
+  "rerun_now": false,
+  "records": {
+    "initial_extension_validation": {
+      "source": "runs/amendment01-validation.json",
+      "source_sha256": "26a14a70c5c88fcb6678f9df202ce36c525e3917213474b6304c58af5c238990",
+      "data": {
+        "software_status": "passed",
+        "numerical_status": "P3_complete_P4_budget_stopped_without_successful_sequential_update",
+        "tests": {
+          "mode": "grouped regression; successful reruns supersede earlier development failures",
+          "collected": 336,
+          "passed_unique": 336,
+          "nonintegration_cases": 322,
+          "integration_cases": 14,
+          "missing": [],
+          "unresolved": [],
+          "reports": [
+            {
+              "file": "amendment01-test-results.xml",
+              "sha256": "d8f2afe44a398ca5f923cd00d96196d2478c5d90b0b71a83c0a14478c6b5a157",
+              "raw_results": {
+                "passed": 254,
+                "failed": 3
+              }
+            },
+            {
+              "file": "amendment01-core-final-tests.xml",
+              "sha256": "a135da107372a8cb8ead4b696f37a0915193382213da762d8c15a039716d28db",
+              "raw_results": {
+                "passed": 66
+              }
+            },
+            {
+              "file": "amendment01-regression-final-tests.xml",
+              "sha256": "dae801ecdbae25f4e3add53b21bf8e4333a98681f957ebde75984986f1782503",
+              "raw_results": {
+                "passed": 88
+              }
+            },
+            {
+              "file": "amendment01-mpt-final-tests.xml",
+              "sha256": "9b6b5f81c7c3ac2d94da0cf109b8c293f4b6e662172bbd7283d45b267e07133e",
+              "raw_results": {
+                "passed": 34
+              }
+            },
+            {
+              "file": "amendment01-nonintegration-final.xml",
+              "sha256": "d25ddaee71979ba1d7316d564955c35ea5ce7cab4e5292f5ecd859ba15830d9f",
+              "raw_results": {
+                "passed": 320
+              }
+            },
+            {
+              "file": "amendment01-calibration-contract-tests.xml",
+              "sha256": "f17faf112be0e4bacd6237b95b3c1c79ac9395ae4ee7b9121899ecab92226afa",
+              "raw_results": {
+                "passed": 31
+              }
+            },
+            {
+              "file": "amendment01-legacy-schema-tests.xml",
+              "sha256": "f9f10e84ea6134146e9e3bb15a73425606b5c4652bb8775e0c7c8605993a7e41",
+              "raw_results": {
+                "passed": 5
+              }
+            },
+            {
+              "file": "amendment01-request-audit-tests.xml",
+              "sha256": "676c7a84c48f91d9c3d368bed209d87a3b0805dfdf1a4d3e287db4e8bb598b63",
+              "raw_results": {
+                "passed": 2
+              }
+            },
+            {
+              "file": "amendment01-request-cap-tests.xml",
+              "sha256": "bfcc8589cb49786fcb43fdbb7cd9c188d664383ff27cdd5bd04a39fa44d36541",
+              "raw_results": {
+                "passed": 1
+              }
+            },
+            {
+              "file": "amendment01-design-final-tests.xml",
+              "sha256": "5e0260062564762b4be5a11c945c9a6c4ebb88d3925f597f28e50b27e5ee72f9",
+              "raw_results": {
+                "passed": 18
+              }
+            },
+            {
+              "file": "amendment01-review-count-tests.xml",
+              "sha256": "d11c46dd1f628a7301e0810fb31478e4bf52723e923f53b316c8277defc4d8dd",
+              "raw_results": {
+                "passed": 1
+              }
+            },
+            {
+              "file": "amendment01-report-context-tests.xml",
+              "sha256": "a6dc7924929fc7e655675a86cf151ecbe5516fdd21fed8205e9754ae2bbaa940",
+              "raw_results": {
+                "passed": 1
+              }
+            }
+          ],
+          "latest": {
+            "tests/test_config.py::test_strict_schema[unknown]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_strict_schema[missing]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_strict_schema[boolean_number]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_strict_schema[empty_unknown]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_freeze_is_immutable_and_copy_is_independent": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_duplicate_keys_and_existing_run_are_rejected": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_symmetric_identity_preserves_request": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_mpt_roundtrip_and_empty_shape": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point0]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point1]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point2]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point3]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point4]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point5]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_wide_corners_have_finite_geometry_or_explicit_failure": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[legacy_t]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[mixed_gp]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[bad_version]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[wrong_ard]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[small_reserve]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[duplicate_reference]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[unknown]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_identity_independent_of_model_and_seed": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            },
+            "tests/test_evaluator.py::test_success_cache_and_persistent_budget": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_failure_retries_once_with_same_physics": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_two_failures_never_fill_penalty_or_repeat_again": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_review_stops_without_retry_and_is_not_cache_success": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_final_reserve_blocks_retry_before_spawn": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_distinct_design_cap_and_verification_exclusion": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_verification_bypasses_cache_without_poisoning_standard": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_cache_revalidates_artifacts_and_never_reruns_silently": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_explicit_reserved_budget_is_only_for_final_verification": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_holdout_label_never_becomes_training_or_changes_split": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_internal_error_preserves_launch_and_stops": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_launch_failure_does_not_charge_a_launch": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_no_implicit_defaults_for_invalid_design_or_changed_frozen_config": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_missing_cached_cp_requires_independent_verification": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_cache_key_covers_full_precision_fidelity_and_solver": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_evaluator_integration.py::test_actual_baseline_cache_and_independent_verification": {
+              "status": "passed",
+              "source": "amendment01-test-results.xml"
+            },
+            "tests/test_evaluator_integration.py::test_actual_unconverged_first_attempt_is_recovered_once": {
+              "status": "passed",
+              "source": "amendment01-test-results.xml"
+            },
+            "tests/test_evaluator_integration.py::test_actual_continuous_holdout_is_not_a_training_point": {
+              "status": "passed",
+              "source": "amendment01-test-results.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[None]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design2]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design3]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design4]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_no_clipping_or_false_monotonicity_rejection": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_analytic_camber_and_normal_offset": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_symmetric_limit": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_continuous_parameters_and_hash_identity[design0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_continuous_parameters_and_hash_identity[design1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_export_roundtrip_and_immutable_coordinates": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design2]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design3]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design4]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design5]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[trailing_edge_coefficient--0.1036]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[points_per_side-161.5]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[points_per_side-True]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[points_per_side-2]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[normalize_coordinates-True]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[clip_x_coordinates-True]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[generator_version-unknown]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[name_template-NACA\\n2412]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[name_template-\\u4e2d\\u6587\\u7ffc\\u578b]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[name_template-NACA_{unknown}]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[checks-value10]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[extra_option-1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_missing_settings_fail": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points0-self_intersection]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points1-adjacent_duplicate_points]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points2-adjacent_segment_overlap]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points3-self_intersection]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points4-nonfinite_coordinates]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points5-adjacent_duplicate_points]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_nearby_separate_edges_are_not_intersections": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_implicit_closing_segment_is_checked": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_seeded_interior_designs": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_uiuc_independent_reference": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_variable_order_and_fixed_thickness": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_seeded_lhs_sobol_and_normalization": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_plan_reserves_holdout_and_replacements_restore_rng": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_distance_excludes_failed_reserved_and_each_accepted_candidate": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_m1_ledger_migrates_without_reset": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_completed_process_crash_gap_imports_without_launch[False]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_completed_process_crash_gap_imports_without_launch[True]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_dead_interrupted_attempt_uses_only_remaining_retry": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_live_solver_identity_blocks_resume": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_resume_rejects_changed_request_and_budget_is_not_reset": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_store_exports_null_failures_and_separates_holdout": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_explicit_review_event_controls_training[accept]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_explicit_review_event_controls_training[reject]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_stage_ownership_blocks_concurrent_runner": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_stage_prerequisites_and_reference": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_resume_matches_uninterrupted_with_failed_replacement": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_budget_stops_with_incomplete_quota": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_review_stops_then_explicit_reject_replaces": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_launch_failure_does_not_replace_forever": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_recovery_refuses_changed_committed_output": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_initial_plan_excludes_existing_failed_coordinates": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_keyboard_interrupt_cannot_start_a_fresh_attempt_budget": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m2_integration.py::test_actual_hard_exit_and_remaining_attempt_recovery[after_process_exit]": {
+              "status": "passed",
+              "source": "amendment01-test-results.xml"
+            },
+            "tests/test_m2_integration.py::test_actual_hard_exit_and_remaining_attempt_recovery[after_launch_event]": {
+              "status": "passed",
+              "source": "amendment01-test-results.xml"
+            },
+            "tests/test_m3_integration.py::test_real_training_model_and_cross_process_fold_resume": {
+              "status": "passed",
+              "source": "amendment01-test-results.xml"
+            },
+            "tests/test_m3_stage.py::test_m3_stage_does_not_read_holdout_labels_or_launch_solver": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_fold_resume_reuses_model_and_completed_folds": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_changed_model_requires_resume_and_is_rebuilt_from_same_training": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_raw_training_damage_blocks_rebuild": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_database_label_change_cannot_replace_solver_evidence": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_model_registry_rejects_identity_reuse_for_other_training": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_failed_fit_does_not_open_sealed_dataset": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_pool_canonical_faces_and_symmetric_boundary": {
+              "status": "passed",
+              "source": "amendment01-legacy-schema-tests.xml"
+            },
+            "tests/test_mpt_optimization.py::test_three_dimensional_original_scale_and_loo": {
+              "status": "passed",
+              "source": "amendment01-legacy-schema-tests.xml"
+            },
+            "tests/test_mpt_optimization.py::test_zero_and_insufficient_fixed_test_evidence": {
+              "status": "passed",
+              "source": "amendment01-legacy-schema-tests.xml"
+            },
+            "tests/test_mpt_optimization.py::test_full_mpt_loop_freeze_and_report": {
+              "status": "passed",
+              "source": "amendment01-report-context-tests.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_symmetric_cache_and_request_audit": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_crash_after_commit_resumes_same_mpt_without_launch": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_sequential_retry_launch_hard_cap": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_fixed_test_failure_retained_across_resume": {
+              "status": "passed",
+              "source": "amendment01-request-audit-tests.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_screening_fixed_plan_and_resume": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_review_pauses_pilot_without_replacing_request": {
+              "status": "passed",
+              "source": "amendment01-review-count-tests.xml"
+            },
+            "tests/test_optimizer.py::test_m5_final_model_damage_stops_before_refit_or_file_write": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_failure_window_uses_design_outcome_not_retry_attempt": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_consecutive_failure_and_incomplete_window": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_convergence_requires_min_count_and_both_conditions": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_hard_budgets_protect_final_reserve[distinct_standard_designs-45-distinct_design_budget]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_hard_budgets_protect_final_reserve[process_launches-108-process_launch_budget_or_final_reserve]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_hard_budgets_protect_final_reserve[pending_launch_reservations-77-process_launch_budget_or_final_reserve]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_success_limit_and_planned_valid_cap": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_success_updates_training_model_and_does_not_open_sealed_labels": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_retry_success_counts_once_and_terminal_failure_is_null": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_consecutive_failure_stops_without_infinite_replacements": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_model_boundary_resume_preserves_history_and_budget": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_completed_evaluation_crash_gap_is_committed_once": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_explicit_review_controls_success_and_replacement[accept]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_explicit_review_controls_success_and_replacement[reject]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_launch_failure_is_systemic_stop": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_final_reserve_stops_before_any_new_launch": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_completed_model_damage_rebuilds_without_new_solver_calls": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_raw_sequential_source_damage_cannot_be_hidden_by_retraining": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_completed_stage_keeps_budget_snapshot_after_later_verification": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_iteration_counter_and_seed_follow_frozen_start": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_optimizer_integration.py::test_actual_closed_loop_recovers_evaluation_commit_before_history": {
+              "status": "passed",
+              "source": "amendment01-test-results.xml"
+            },
+            "tests/test_polar.py::test_header_positions_are_not_fixed[0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_header_positions_are_not_fixed[2]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_header_positions_are_not_fixed[30]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_reordered_columns_extra_column_and_scalar_metadata": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_fortran_d_exponents_and_signed_decimals": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_row_is_not_blindly_last": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[-empty_polar]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[  \\n-empty_polar]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[no table header-missing_column_header]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n-missing_required_columns]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM CL\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n-duplicate_columns]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\nSynthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n-multiple_polar_tables]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n# alpha CL CD CM\\n2 .5 .006 -.05\\n-multiple_polar_tables]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n\\n-target_row_missing]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n1 .2 .006 -.05\\n-target_row_missing]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 .006 -.05\\n2 .5 .006 -.05\\n-ambiguous_target_rows]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 0 -.05\\n-nonpositive_cd]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 -.001 -.05\\n-nonpositive_cd]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 .006\\n-damaged_target_or_unidentified_row]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 .006 -.05\\ndamaged unknown row\\n-damaged_target_or_unidentified_row]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-NaN]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-nan]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-inf]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0--Infinity]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-*****]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-1e999]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-bad]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-NaN]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-nan]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-inf]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1--Infinity]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-*****]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-1e999]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-bad]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-NaN]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-nan]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-inf]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2--Infinity]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-*****]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-1e999]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-bad]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-NaN]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-nan]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-inf]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3--Infinity]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-*****]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-1e999]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-bad]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_known_damaged_nontarget_row_is_diagnostic_only": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_cl_tolerance_is_inclusive[0.499-success]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_cl_tolerance_is_inclusive[0.501-success]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_cl_tolerance_is_inclusive[0.5011-failed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[timeout--1-process_timeout]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[crashed-7-process_not_completed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[running-None-process_not_completed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[solver_identity_mismatch-0-process_not_completed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[completed-7-process_returncode_invalid]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[completed-None-process_returncode_invalid]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[completed-False-process_returncode_invalid]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[-target_state_unconfirmed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_polar_write_unconfirmed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file other.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_polar_write_unconfirmed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERia c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_viscous_mode_unconfirmed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[ a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERv c>\\nXFOIL c>\\n-target_viscous_mode_unconfirmed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nVISCAL: Convergence failed\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_convergence_failed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nVISCAL: Convergence failed\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_convergence_failed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.008 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 5 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.1 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.4\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = NaN CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_log_numeric_error]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\nforrtl: severe (157): Program Exception\\n-fatal_solver_log]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_early_continuation_failure_and_iteration_warnings_allow_final_success": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_later_failed_target_cannot_reuse_earlier_saved_point": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_new_alpha_never_reuses_prior_iteration_drag": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_save_marker_must_follow_the_latest_solution": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_stderr_is_checked_without_rejecting_every_warning[Segmentation fault-fatal_solver_log]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_stderr_is_checked_without_rejecting_every_warning[VISCAL: Convergence failed-unscoped_stderr_convergence_failure]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_stderr_is_checked_without_rejecting_every_warning[benign diagnostic\\n-None]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[9-0.006-needs_review]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[-9-0.006-needs_review]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[2-0.05001-needs_review]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[8-0.05-success]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_optional_columns_and_transition_checks": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[target_cl-nan]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[cl_tolerance--1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[cd_review_threshold-0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[abs_alpha_deg_review_threshold-True]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_configuration_cannot_disable_acceptance_checks": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_real_archived_fixtures[xfoil699_baseline-success]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_real_archived_fixtures[xfoil699_continuation-success]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_real_archived_fixtures[xfoil699_unconverged-failed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_runner_adapter_binds_current_attempt_inputs": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_runner_adapter_rejects_mixed_paths_and_target": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_missing_files_and_failed_process_remain_distinct": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[split-holdout]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[status-needs_review]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[purpose-verification]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[config_hash-wrong]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[panel_count-240]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[cd-nan]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[cd--1]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[cl-0.7]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[t-0.1]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[u_m-0.99]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_duplicate_identity_and_coordinates_are_rejected": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_fixed_bounds_original_cd_mean_and_std": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_cholesky_only_regularization_fallback_records_warnings": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_failed_regularization_schedule_and_no_fallback_for_other_errors": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_every_loo_fold_refits_without_target_normalization_leak": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_loo_resume_reuses_only_matching_fold_snapshots": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_model_save_load_and_digest_before_unpickling": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_minimizing_ei_direction_and_zero_sigma": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_sobol_boundary_pool_fixed_iteration_seed": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_pool_and_de_comparison_is_reproducible_and_unassessed": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[normal-True-0-poor_loo_exploration]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[normal-False-3-scheduled_exploration]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[invalid-False-0-invalid_ei]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[degenerate-False-0-degenerate_ei]": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_de_duplicate_is_discarded_and_valid_pool_wins": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_no_valid_distance_candidate_stops": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_mutated_training_snapshot_cannot_be_used_for_loo": {
+              "status": "passed",
+              "source": "amendment01-calibration-contract-tests.xml"
+            },
+            "tests/test_verification.py::test_metrics_and_resolution_limited_r2": {
+              "status": "passed",
+              "source": "amendment01-legacy-schema-tests.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y0-mean0-std0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y1-mean1-std1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y2-mean2-std2]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y3-mean3-std3]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y4-mean4-std4]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_shape_quality_uses_all_three_differences_and_repeat": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_same_fidelity_ranking_and_certification": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_holdout_opens_only_after_committed_model_candidate_freeze": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_cross_stage_resume_and_derived_report_repair": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_review_pauses_until_explicit_decision[accept]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_review_pauses_until_explicit_decision[reject]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_raw_evidence_damage_removes_stale_recommendation": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_short_budget_stops_before_unsealing_or_launch": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_incomplete_report_is_diagnostic_without_label_access": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_poor_holdout_is_reported_without_refit_or_candidate_reselection": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_verification_integration.py::test_real_final_verification_recovers_commit_gap_and_certifies": {
+              "status": "passed",
+              "source": "amendment01-regression-final-tests.xml"
+            },
+            "tests/test_xfoil_runner.py::test_session_menu_blanks_and_fixed_physics": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_retry_and_verification_change_only_allowed_settings": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[timeout_seconds-0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[timeout_seconds-nan]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[panel_count-True]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[panel_count-160.5]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[iteration_limit-0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[mach-1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[ncrit--1]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[xtr-value7]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[xtr-value8]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[top_refinement-value9]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[cl_sequence-value10]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[cl_sequence-value11]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[attempt_number-3]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[flow_type-2]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[flow_type-1.0]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[expected_version-6.99]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[save_cp-true]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[executable-value17]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_missing_configuration_is_not_defaulted": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[solver]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[flow]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[ppar]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[attempt]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_existing_attempt_directory_is_rejected[False]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_existing_attempt_directory_is_rejected[True]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[normal-completed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[wrong_version-solver_identity_mismatch]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[missing_identity-solver_identity_mismatch]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[wrong_panels-solver_setting_mismatch]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[crash-crashed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[flood-completed]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_child_processes_are_removed[timeout_child]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_child_processes_are_removed[orphan_child]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_callback_failure_stops_process_and_preserves_audit[RuntimeError]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_callback_failure_stops_process_and_preserves_audit[OSError]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_callback_failure_stops_process_and_preserves_audit[KeyboardInterrupt]": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_launch_failure_has_no_launch_event": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_xfoil_integration.py::test_five_consecutive_independent_calls": {
+              "status": "passed",
+              "source": "amendment01-regression-final-tests.xml"
+            },
+            "tests/test_xfoil_integration.py::test_verification_panel_counts[200]": {
+              "status": "passed",
+              "source": "amendment01-regression-final-tests.xml"
+            },
+            "tests/test_xfoil_integration.py::test_verification_panel_counts[240]": {
+              "status": "passed",
+              "source": "amendment01-regression-final-tests.xml"
+            },
+            "tests/test_xfoil_integration.py::test_fresh_process_continuation_attempt": {
+              "status": "passed",
+              "source": "amendment01-regression-final-tests.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_crash_between_attempt_and_evaluation_commit": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_geometry_failure_is_persisted_without_launch_and_resumes": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_protocol.py::test_formal_protocol_requires_completed_pilot": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_protocol.py::test_formal_protocol_hash_and_settings_immutable": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_integration.py::test_real_mpt_symmetric_cache_and_variable_thickness": {
+              "status": "passed",
+              "source": "amendment01-mpt-final-tests.xml"
+            },
+            "tests/test_mpt_integration.py::test_real_mpt_hard_exit_before_evaluation_commit": {
+              "status": "passed",
+              "source": "amendment01-mpt-final-tests.xml"
+            },
+            "tests/test_preflight_lock.py::test_split_conda_pip_lock_fallback": {
+              "status": "passed",
+              "source": "amendment01-nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_training_request_cap_does_not_generate_extra_proposal": {
+              "status": "passed",
+              "source": "amendment01-request-cap-tests.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[verification_candidates]": {
+              "status": "passed",
+              "source": "amendment01-design-final-tests.xml"
+            }
+          }
+        },
+        "phases": {
+          "P1": {
+            "software": "passed"
+          },
+          "P2": {
+            "software": "passed"
+          },
+          "P3": {
+            "software": "passed",
+            "numerical": "completed",
+            "protocol_calibration": "frozen_for_single_functional_trial"
+          },
+          "P4": {
+            "software": "passed",
+            "numerical": "not_accepted",
+            "reason": "sequential_launch_budget",
+            "real_successful_sequential_updates": 0,
+            "final_independent_verification": "blocked_by_M4_guard",
+            "holdout_labels_unsealed": false
+          }
+        },
+        "pilot": {
+          "run": "mpt_screen_20261020_02",
+          "requests": 80,
+          "valid": 27,
+          "solver_failed": 39,
+          "review_rejected": 14,
+          "process_launches": 135,
+          "hard_cap": 200,
+          "uniform_lhs_valid": 23,
+          "uniform_lhs_requests": 64,
+          "report_sha256": "5a5cb6e26b4d67f67a9c53564a2308b3fcbd7cf61596f640f72d734379cd4443"
+        },
+        "trial": {
+          "run": "mpt_trial_20261020_01",
+          "protocol_hash": "0c8ac0eb7059b10ba33a6fb6679f41b08d3de2e4d72b497c5498382f823159f4",
+          "training_points": 16,
+          "training_requests": 44,
+          "fixed_test_requests": 32,
+          "accepted_test_points": 13,
+          "failed_test_points": 19,
+          "sequential_launches": 12,
+          "failed_sequential_designs": 6,
+          "successful_sequential_updates": 0,
+          "final_model": "iter_000",
+          "process_launches": 139,
+          "distinct_standard_designs": 82,
+          "final_reserve": 24,
+          "stop_reason": "sequential_launch_budget",
+          "recommendation": null,
+          "report_sha256": "90d535e079d9e293bf2be763066d23826b015de511658cab48a310ae6fd75363"
+        },
+        "legacy_core_unchanged": {
+          "samples.sqlite": true,
+          "manifest.json": true,
+          "config.frozen.yaml": true,
+          "report.json": true
+        },
+        "limitations": [
+          "Actual P4 numerical closure not accepted: no successful sequential update",
+          "Final model/candidates were not frozen; test labels remain sealed",
+          "No new independently verified recommendation",
+          "NACA0012/4412/2415 external geometry references remain pending"
+        ]
+      }
+    },
+    "recovery_validation": {
+      "source": "runs/amendment01-recheck/validation.json",
+      "source_sha256": "30bf62053eec506471bc5c16889a6c35d9e4288fd3de822925b710c36658d902",
+      "data": {
+        "software_status": "passed",
+        "phases": {
+          "P1": "passed",
+          "P2": "passed",
+          "P3": "complete_original_pilot_preserved",
+          "P4": {
+            "status": "passed",
+            "checks": {
+              "successful_new_solve_and_model_update": true,
+              "frozen_model_and_candidates": true,
+              "fixed_test_diagnostics_after_freeze": true,
+              "independent_verification_executed": true
+            },
+            "numerical_quality_passed": false,
+            "scope": "Amendment 01-P4 functional closure; quality and certified improvement remain separate gates."
+          }
+        },
+        "tests": {
+          "collected": 350,
+          "passed": 350,
+          "nonintegration": 336,
+          "integration": 14,
+          "missing": [],
+          "unresolved": [],
+          "reports": [
+            {
+              "file": "nonintegration-final.xml",
+              "sha256": "0cbd04d2c9d9115ef3129af0c24077bfb6285087447214ebf127db8b6dae24ac",
+              "results": {
+                "passed": 336
+              }
+            },
+            {
+              "file": "integration-final.xml",
+              "sha256": "74f07273482496b11d53c1f1a86c6012522427ef391d56ea390107f629bf4b3c",
+              "results": {
+                "passed": 14
+              }
+            }
+          ],
+          "latest": {
+            "tests/test_config.py::test_strict_schema[unknown]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_strict_schema[missing]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_strict_schema[boolean_number]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_strict_schema[empty_unknown]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_freeze_is_immutable_and_copy_is_independent": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_config.py::test_duplicate_keys_and_existing_run_are_rejected": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_symmetric_identity_preserves_request": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_mpt_roundtrip_and_empty_shape": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point2]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point3]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point4]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_invalid_mpt_rejected[point5]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_wide_corners_have_finite_geometry_or_explicit_failure": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[legacy_t]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[mixed_gp]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[bad_version]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[wrong_ard]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[small_reserve]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[duplicate_reference]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[unknown]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_v2_strict_schema[verification_candidates]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_design_mpt.py::test_identity_independent_of_model_and_seed": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_success_cache_and_persistent_budget": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_failure_retries_once_with_same_physics": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_two_failures_never_fill_penalty_or_repeat_again": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_review_stops_without_retry_and_is_not_cache_success": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_final_reserve_blocks_retry_before_spawn": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_distinct_design_cap_and_verification_exclusion": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_verification_bypasses_cache_without_poisoning_standard": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_cache_revalidates_artifacts_and_never_reruns_silently": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_explicit_reserved_budget_is_only_for_final_verification": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_holdout_label_never_becomes_training_or_changes_split": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_internal_error_preserves_launch_and_stops": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_launch_failure_does_not_charge_a_launch": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_no_implicit_defaults_for_invalid_design_or_changed_frozen_config": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_missing_cached_cp_requires_independent_verification": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator.py::test_cache_key_covers_full_precision_fidelity_and_solver": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[None]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design2]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design3]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_point_count_order_and_finite_te[design4]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_no_clipping_or_false_monotonicity_rejection": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_analytic_camber_and_normal_offset": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_symmetric_limit": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_continuous_parameters_and_hash_identity[design0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_continuous_parameters_and_hash_identity[design1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_export_roundtrip_and_immutable_coordinates": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design2]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design3]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design4]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_designs_fail[design5]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[trailing_edge_coefficient--0.1036]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[points_per_side-161.5]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[points_per_side-True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[points_per_side-2]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[normalize_coordinates-True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[clip_x_coordinates-True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[generator_version-unknown]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[name_template-NACA\\n2412]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[name_template-\\u4e2d\\u6587\\u7ffc\\u578b]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[name_template-NACA_{unknown}]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[checks-value10]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_or_unsupported_settings_fail[extra_option-1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_missing_settings_fail": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points0-self_intersection]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points1-adjacent_duplicate_points]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points2-adjacent_segment_overlap]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points3-self_intersection]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points4-nonfinite_coordinates]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_invalid_contours_are_reported[points5-adjacent_duplicate_points]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_nearby_separate_edges_are_not_intersections": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_implicit_closing_segment_is_checked": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_seeded_interior_designs": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_uiuc_independent_reference": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_geometry.py::test_variable_order_and_fixed_thickness": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_seeded_lhs_sobol_and_normalization": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_plan_reserves_holdout_and_replacements_restore_rng": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_distance_excludes_failed_reserved_and_each_accepted_candidate": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_m1_ledger_migrates_without_reset": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_completed_process_crash_gap_imports_without_launch[False]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_completed_process_crash_gap_imports_without_launch[True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_dead_interrupted_attempt_uses_only_remaining_retry": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_live_solver_identity_blocks_resume": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_resume_rejects_changed_request_and_budget_is_not_reset": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_store_exports_null_failures_and_separates_holdout": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_explicit_review_event_controls_training[accept]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_explicit_review_event_controls_training[reject]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_stage_ownership_blocks_concurrent_runner": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_stage_prerequisites_and_reference": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_resume_matches_uninterrupted_with_failed_replacement": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_budget_stops_with_incomplete_quota": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_review_stops_then_explicit_reject_replaces": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_doe_launch_failure_does_not_replace_forever": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_recovery_refuses_changed_committed_output": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_initial_plan_excludes_existing_failed_coordinates": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m2.py::test_keyboard_interrupt_cannot_start_a_fresh_attempt_budget": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_m3_stage_does_not_read_holdout_labels_or_launch_solver": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_fold_resume_reuses_model_and_completed_folds": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_changed_model_requires_resume_and_is_rebuilt_from_same_training": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_raw_training_damage_blocks_rebuild": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_database_label_change_cannot_replace_solver_evidence": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_model_registry_rejects_identity_reuse_for_other_training": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_m3_stage.py::test_failed_fit_does_not_open_sealed_dataset": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_pool_canonical_faces_and_symmetric_boundary": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_three_dimensional_original_scale_and_loo": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_zero_and_insufficient_fixed_test_evidence": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_full_mpt_loop_freeze_and_report[standard]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_full_mpt_loop_freeze_and_report[failure_recovery]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_full_mpt_loop_freeze_and_report[limited_test_evidence]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_full_mpt_loop_freeze_and_report[no_success]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_optimization.py::test_full_mpt_loop_freeze_and_report[failed_verification]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_symmetric_cache_and_request_audit": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_crash_after_commit_resumes_same_mpt_without_launch": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_crash_between_attempt_and_evaluation_commit": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_sequential_retry_launch_hard_cap": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_geometry_failure_is_persisted_without_launch_and_resumes": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_fixed_test_failure_retained_across_resume": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_screening_fixed_plan_and_resume": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_review_pauses_pilot_without_replacing_request": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_pipeline.py::test_training_request_cap_does_not_generate_extra_proposal": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_protocol.py::test_formal_protocol_requires_completed_pilot": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_protocol.py::test_formal_protocol_hash_and_settings_immutable": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_protocol.py::test_protocol_revision_retains_original_pilot_and_run": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_schema_strict[fraction-0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_schema_strict[fraction-1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_schema_strict[fraction-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_schema_strict[max_steps-0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_schema_strict[max_steps-True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_schema_strict[method-penalty_cd]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_is_deterministic_original_ei_and_excludes_reserved": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_recovery_chain_resumes_and_is_bounded": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_mpt_recovery.py::test_exhausted_recovery_returns_to_global_pool": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_m5_final_model_damage_stops_before_refit_or_file_write": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_failure_window_uses_design_outcome_not_retry_attempt": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_consecutive_failure_and_incomplete_window": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_convergence_requires_min_count_and_both_conditions": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_hard_budgets_protect_final_reserve[distinct_standard_designs-45-distinct_design_budget]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_hard_budgets_protect_final_reserve[process_launches-108-process_launch_budget_or_final_reserve]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_hard_budgets_protect_final_reserve[pending_launch_reservations-77-process_launch_budget_or_final_reserve]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_success_limit_and_planned_valid_cap": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_success_updates_training_model_and_does_not_open_sealed_labels": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_retry_success_counts_once_and_terminal_failure_is_null": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_consecutive_failure_stops_without_infinite_replacements": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_model_boundary_resume_preserves_history_and_budget": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_completed_evaluation_crash_gap_is_committed_once": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_explicit_review_controls_success_and_replacement[accept]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_explicit_review_controls_success_and_replacement[reject]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_launch_failure_is_systemic_stop": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_final_reserve_stops_before_any_new_launch": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_completed_model_damage_rebuilds_without_new_solver_calls": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_raw_sequential_source_damage_cannot_be_hidden_by_retraining": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_completed_stage_keeps_budget_snapshot_after_later_verification": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_optimizer.py::test_iteration_counter_and_seed_follow_frozen_start": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_header_positions_are_not_fixed[0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_header_positions_are_not_fixed[2]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_header_positions_are_not_fixed[30]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_reordered_columns_extra_column_and_scalar_metadata": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_fortran_d_exponents_and_signed_decimals": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_row_is_not_blindly_last": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[-empty_polar]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[  \\n-empty_polar]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[no table header-missing_column_header]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n-missing_required_columns]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM CL\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n-duplicate_columns]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\nSynthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n-multiple_polar_tables]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2.0 0.5 0.006 -0.05\\n# alpha CL CD CM\\n2 .5 .006 -.05\\n-multiple_polar_tables]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n\\n-target_row_missing]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n1 .2 .006 -.05\\n-target_row_missing]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 .006 -.05\\n2 .5 .006 -.05\\n-ambiguous_target_rows]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 0 -.05\\n-nonpositive_cd]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 -.001 -.05\\n-nonpositive_cd]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 .006\\n-damaged_target_or_unidentified_row]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_tables_are_rejected[Synthetic test table\\nalpha CL CD CM\\n----- ----- ----- -----\\n2 .5 .006 -.05\\ndamaged unknown row\\n-damaged_target_or_unidentified_row]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-NaN]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-inf]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0--Infinity]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-*****]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-1e999]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[0-bad]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-NaN]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-inf]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1--Infinity]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-*****]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-1e999]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[1-bad]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-NaN]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-inf]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2--Infinity]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-*****]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-1e999]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[2-bad]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-NaN]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-inf]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3--Infinity]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-*****]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-1e999]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_nonfinite_or_damaged_required_values_never_escape[3-bad]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_known_damaged_nontarget_row_is_diagnostic_only": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_cl_tolerance_is_inclusive[0.499-success]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_cl_tolerance_is_inclusive[0.501-success]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_cl_tolerance_is_inclusive[0.5011-failed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[timeout--1-process_timeout]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[crashed-7-process_not_completed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[running-None-process_not_completed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[solver_identity_mismatch-0-process_not_completed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[completed-7-process_returncode_invalid]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[completed-None-process_returncode_invalid]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_process_failure_overrides_valid_old_output[completed-False-process_returncode_invalid]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[-target_state_unconfirmed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_polar_write_unconfirmed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file other.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_polar_write_unconfirmed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERia c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_viscous_mode_unconfirmed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[ a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERv c>\\nXFOIL c>\\n-target_viscous_mode_unconfirmed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nVISCAL: Convergence failed\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_convergence_failed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nVISCAL: Convergence failed\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_convergence_failed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.008 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 5 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.1 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.4\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-polar_log_mismatch]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = NaN CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\n-target_log_numeric_error]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_target_evidence_is_required_and_bound_to_polar[.OPERva c>\\n a = 2.0 CL = 0.5\\n Cm = -0.05 CD = 0.006 => CDf = 0.005\\nPoint added to stored polar 1\\nPoint written to save file polar.txt\\n.OPERva c>\\n.OPERv c>\\nXFOIL c>\\nforrtl: severe (157): Program Exception\\n-fatal_solver_log]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_early_continuation_failure_and_iteration_warnings_allow_final_success": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_later_failed_target_cannot_reuse_earlier_saved_point": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_new_alpha_never_reuses_prior_iteration_drag": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_save_marker_must_follow_the_latest_solution": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_stderr_is_checked_without_rejecting_every_warning[Segmentation fault-fatal_solver_log]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_stderr_is_checked_without_rejecting_every_warning[VISCAL: Convergence failed-unscoped_stderr_convergence_failure]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_stderr_is_checked_without_rejecting_every_warning[benign diagnostic\\n-None]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[9-0.006-needs_review]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[-9-0.006-needs_review]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[2-0.05001-needs_review]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_review_flags_are_not_training_labels[8-0.05-success]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_optional_columns_and_transition_checks": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[target_cl-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[cl_tolerance--1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[cd_review_threshold-0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_invalid_settings_fail[abs_alpha_deg_review_threshold-True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_configuration_cannot_disable_acceptance_checks": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_real_archived_fixtures[xfoil699_baseline-success]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_real_archived_fixtures[xfoil699_continuation-success]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_real_archived_fixtures[xfoil699_unconverged-failed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_runner_adapter_binds_current_attempt_inputs": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_runner_adapter_rejects_mixed_paths_and_target": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_polar.py::test_missing_files_and_failed_process_remain_distinct": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_preflight_lock.py::test_split_conda_pip_lock_fallback": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[split-holdout]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[status-needs_review]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[purpose-verification]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[config_hash-wrong]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[panel_count-240]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[cd-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[cd--1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[cl-0.7]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[t-0.1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_invalid_or_leaking_training_record_is_rejected[u_m-0.99]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_duplicate_identity_and_coordinates_are_rejected": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_fixed_bounds_original_cd_mean_and_std": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_cholesky_only_regularization_fallback_records_warnings": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_failed_regularization_schedule_and_no_fallback_for_other_errors": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_every_loo_fold_refits_without_target_normalization_leak": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_loo_resume_reuses_only_matching_fold_snapshots": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_model_save_load_and_digest_before_unpickling": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_minimizing_ei_direction_and_zero_sigma": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_sobol_boundary_pool_fixed_iteration_seed": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_pool_and_de_comparison_is_reproducible_and_unassessed": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[normal-True-0-poor_loo_exploration]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[normal-False-3-scheduled_exploration]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[invalid-False-0-invalid_ei]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_exploration_fallbacks_ignore_labels_and_use_training_distance[degenerate-False-0-degenerate_ei]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_de_duplicate_is_discarded_and_valid_pool_wins": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_no_valid_distance_candidate_stops": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_surrogate_acquisition.py::test_mutated_training_snapshot_cannot_be_used_for_loo": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_metrics_and_resolution_limited_r2": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y0-mean0-std0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y1-mean1-std1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y2-mean2-std2]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y3-mean3-std3]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_invalid_metrics_never_serialize_nonfinite[y4-mean4-std4]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_shape_quality_uses_all_three_differences_and_repeat": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_same_fidelity_ranking_and_certification": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_holdout_opens_only_after_committed_model_candidate_freeze": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_cross_stage_resume_and_derived_report_repair": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_review_pauses_until_explicit_decision[accept]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_review_pauses_until_explicit_decision[reject]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_raw_evidence_damage_removes_stale_recommendation": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_short_budget_stops_before_unsealing_or_launch": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_incomplete_report_is_diagnostic_without_label_access": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_verification.py::test_poor_holdout_is_reported_without_refit_or_candidate_reselection": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_session_menu_blanks_and_fixed_physics": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_retry_and_verification_change_only_allowed_settings": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[timeout_seconds-0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[timeout_seconds-nan]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[panel_count-True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[panel_count-160.5]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[iteration_limit-0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[mach-1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[ncrit--1]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[xtr-value7]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[xtr-value8]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[top_refinement-value9]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[cl_sequence-value10]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[cl_sequence-value11]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[attempt_number-3]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[flow_type-2]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[flow_type-1.0]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[expected_version-6.99]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[save_cp-true]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_invalid_settings_fail_before_creation[executable-value17]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_missing_configuration_is_not_defaulted": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[solver]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[flow]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[ppar]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_unknown_configuration_fields_are_rejected[attempt]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_existing_attempt_directory_is_rejected[False]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_existing_attempt_directory_is_rejected[True]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[normal-completed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[wrong_version-solver_identity_mismatch]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[missing_identity-solver_identity_mismatch]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[wrong_panels-solver_setting_mismatch]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[crash-crashed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_lifecycle_and_streamed_logs[flood-completed]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_child_processes_are_removed[timeout_child]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_child_processes_are_removed[orphan_child]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_callback_failure_stops_process_and_preserves_audit[RuntimeError]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_callback_failure_stops_process_and_preserves_audit[OSError]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_callback_failure_stops_process_and_preserves_audit[KeyboardInterrupt]": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_xfoil_runner.py::test_launch_failure_has_no_launch_event": {
+              "status": "passed",
+              "source": "nonintegration-final.xml"
+            },
+            "tests/test_evaluator_integration.py::test_actual_baseline_cache_and_independent_verification": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_evaluator_integration.py::test_actual_unconverged_first_attempt_is_recovered_once": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_evaluator_integration.py::test_actual_continuous_holdout_is_not_a_training_point": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_m2_integration.py::test_actual_hard_exit_and_remaining_attempt_recovery[after_process_exit]": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_m2_integration.py::test_actual_hard_exit_and_remaining_attempt_recovery[after_launch_event]": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_m3_integration.py::test_real_training_model_and_cross_process_fold_resume": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_mpt_integration.py::test_real_mpt_symmetric_cache_and_variable_thickness": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_mpt_integration.py::test_real_mpt_hard_exit_before_evaluation_commit": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_optimizer_integration.py::test_actual_closed_loop_recovers_evaluation_commit_before_history": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_verification_integration.py::test_real_final_verification_recovers_commit_gap_and_certifies": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_xfoil_integration.py::test_five_consecutive_independent_calls": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_xfoil_integration.py::test_verification_panel_counts[200]": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_xfoil_integration.py::test_verification_panel_counts[240]": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            },
+            "tests/test_xfoil_integration.py::test_fresh_process_continuation_attempt": {
+              "status": "passed",
+              "source": "integration-final.xml"
+            }
+          }
+        },
+        "original_evidence_unchanged": {
+          "D:\\codex\\sbo\\runs\\mpt_screen_20261020_02\\domain-screening.json": true,
+          "D:\\codex\\sbo\\runs\\mpt_screen_20261020_02\\protocol-calibration.json": true,
+          "D:\\codex\\sbo\\runs\\mpt_screen_20261020_02\\config.frozen.yaml": true,
+          "D:\\codex\\sbo\\runs\\mpt_screen_20261020_02\\samples.sqlite": true,
+          "D:\\codex\\sbo\\runs\\mpt_screen_20261020_02\\manifest.json": true,
+          "D:\\codex\\sbo\\runs\\mpt_trial_20261020_01\\config.frozen.yaml": true,
+          "D:\\codex\\sbo\\runs\\mpt_trial_20261020_01\\samples.sqlite": true,
+          "D:\\codex\\sbo\\runs\\mpt_trial_20261020_01\\manifest.json": true,
+          "D:\\codex\\sbo\\runs\\mpt_trial_20261020_01\\report.json": true,
+          "D:\\codex\\sbo\\runs\\mpt_trial_20261020_01\\optimization.json": true,
+          "D:\\codex\\sbo\\runs\\m1_20261013_02\\config.frozen.yaml": true,
+          "D:\\codex\\sbo\\runs\\m1_20261013_02\\samples.sqlite": true,
+          "D:\\codex\\sbo\\runs\\m1_20261013_02\\manifest.json": true,
+          "D:\\codex\\sbo\\runs\\m1_20261013_02\\report.json": true
+        },
+        "unchanged_trial_settings": {
+          "problem": true,
+          "design": true,
+          "geometry": true,
+          "flow": true,
+          "xfoil": true,
+          "sampling": true,
+          "doe": true,
+          "surrogate": true,
+          "budget": true,
+          "quality": true,
+          "stopping": true,
+          "verification": true
+        },
+        "new_protocol_hash": "b08c31e8b4f7ad2cab321992a6fa3d6ee5bf151a8731004f40dc24ae56272048",
+        "trial": {
+          "run": "D:\\codex\\sbo\\runs\\mpt_recovery_20261023_01",
+          "process_launches": 151,
+          "sequential_launches": 12,
+          "independent_final_launches": 12,
+          "successful_new_points": 3,
+          "failed_new_points": 5,
+          "model": "iter_003",
+          "stop_reason": "sequential_launch_budget",
+          "test_metrics": {
+            "conditional_on_solver_success": true,
+            "count": 13,
+            "coverage_is_diagnostic_only": true,
+            "coverage_roundoff_policy": "16_machine_epsilon_times_CD_magnitude",
+            "evidence_status": "insufficient_test_evidence",
+            "interval_sigma": 2.0,
+            "mae": 0.0024092241796326397,
+            "mae_threshold": 0.0002995,
+            "max_absolute_error": 0.007987398109183537,
+            "quality_passed": false,
+            "r2": 0.8941325125230497,
+            "r2_not_applicable_reason": null,
+            "r2_variance_floor": 1.0000000000000002e-10,
+            "request_count": 32,
+            "rmse": 0.0032299842882855426,
+            "success_fraction": 0.40625,
+            "target_variance": 9.854582130177514e-05,
+            "two_sigma_coverage": 0.8461538461538461,
+            "used_for_training_or_candidate_selection": false
+          },
+          "m5_quality_passed": false,
+          "shape_quality": [
+            {
+              "role": "baseline",
+              "m": 0.02,
+              "p": 0.4,
+              "t": 0.12,
+              "quality": {
+                "all_target_points_valid": true,
+                "epsilon": 1.000000000000046e-05,
+                "epsilon_components": [
+                  0.0,
+                  1.000000000000046e-05,
+                  0.0,
+                  1e-05
+                ],
+                "epsilon_is_statistical_confidence_interval": false,
+                "gate_roundoff_tolerance_cd": 2.1316282072803006e-17,
+                "panel_cd_difference": 1.000000000000046e-05,
+                "panel_convergence": true,
+                "panel_threshold": 6e-05,
+                "passed": true,
+                "repeat_cd_difference": 0.0,
+                "repeat_threshold": 1e-05,
+                "repeatability": true,
+                "transition_cp_screening": true
+              }
+            },
+            {
+              "role": "candidate_1",
+              "m": 0.021482597455759644,
+              "p": 0.6499999841605609,
+              "t": 0.06500000025954267,
+              "quality": {
+                "all_target_points_valid": true,
+                "epsilon": 1e-05,
+                "epsilon_components": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1e-05
+                ],
+                "epsilon_is_statistical_confidence_interval": false,
+                "gate_roundoff_tolerance_cd": 1.3606893389805919e-17,
+                "panel_cd_difference": 0.0,
+                "panel_convergence": true,
+                "panel_threshold": 3.83e-05,
+                "passed": true,
+                "repeat_cd_difference": 0.0,
+                "repeat_threshold": 1e-05,
+                "repeatability": true,
+                "transition_cp_screening": true
+              }
+            },
+            {
+              "role": "candidate_2",
+              "m": 0.03454884478709264,
+              "p": 0.6908958737648354,
+              "t": 0.17890322704080344,
+              "quality": {
+                "all_target_points_valid": true,
+                "epsilon": 2.0000000000000052e-05,
+                "epsilon_components": [
+                  0.0,
+                  2.0000000000000052e-05,
+                  0.0,
+                  1e-05
+                ],
+                "epsilon_is_statistical_confidence_interval": false,
+                "gate_roundoff_tolerance_cd": 2.3128166048991262e-17,
+                "panel_cd_difference": 2.0000000000000052e-05,
+                "panel_convergence": true,
+                "panel_threshold": 6.51e-05,
+                "passed": true,
+                "repeat_cd_difference": 0.0,
+                "repeat_threshold": 1e-05,
+                "repeatability": true,
+                "transition_cp_screening": true
+              }
+            }
+          ],
+          "certification": {
+            "baseline_passed": true,
+            "comparisons": [
+              {
+                "certified": true,
+                "delta_cd_160": 0.0021599999999999996,
+                "delta_cd_240": 0.00217,
+                "design_id": "e05f54691ca06710046e0d7450c0fa24bf9dd8032833bb9bd0e91ccd6050bb6d",
+                "rank_240": 1,
+                "relative_improvement_240": 0.3616666666666667,
+                "strict_gain_roundoff_tolerance_cd": 2.1316282072803006e-17,
+                "uncertainty_sum": 2.000000000000046e-05
+              },
+              {
+                "certified": false,
+                "delta_cd_160": -0.0005000000000000004,
+                "delta_cd_240": -0.00051,
+                "design_id": "045b0545755bf36ac4e52f3edb9f113007147fcdf8abf82b7a596a2c45e8c6bf",
+                "rank_240": 2,
+                "relative_improvement_240": -0.085,
+                "strict_gain_roundoff_tolerance_cd": 2.3128166048991262e-17,
+                "uncertainty_sum": 3.0000000000000512e-05
+              }
+            ],
+            "improvement_certified": true,
+            "ranked_valid_candidate_ids": [
+              "e05f54691ca06710046e0d7450c0fa24bf9dd8032833bb9bd0e91ccd6050bb6d",
+              "045b0545755bf36ac4e52f3edb9f113007147fcdf8abf82b7a596a2c45e8c6bf"
+            ],
+            "recommendation_design_id": "e05f54691ca06710046e0d7450c0fa24bf9dd8032833bb9bd0e91ccd6050bb6d",
+            "recommendation_reason": "certified_improvement"
+          },
+          "recommendation": {
+            "config_hash": "db12e61471821325e28b7cf4fe7410ae6d1d6824c79ee3918c653ac8c307b1b5",
+            "freeze_hash": "2db4efe305af5dc3d183f2388313f2f55d911acf76ce0d1d582ceea79f5ef62f",
+            "design_id": "e05f54691ca06710046e0d7450c0fa24bf9dd8032833bb9bd0e91ccd6050bb6d",
+            "m": 0.021482597455759644,
+            "p": 0.6499999841605609,
+            "t": 0.06500000025954267,
+            "reason": "certified_improvement",
+            "geometry_hash": "a242f478eb98188d7f4797e31ce6a7219d02517eba023e90da2d6ce32a808139",
+            "file_sha256": "eff729b682452c9e609d7d8d43f7a7b08d9aea6880e333378fc0ae4f20c031d3",
+            "generator_version": "naca4-analytic-v1",
+            "independent_evaluations": {
+              "160": {
+                "eval_id": "eval_bc9b09fc81f74c1e821bd041a8b9a686",
+                "status": "success",
+                "failure_reason": null,
+                "panel_count": 160
+              },
+              "200": {
+                "eval_id": "eval_04e6c212ed294e72b3cdadd3a8cf8b3a",
+                "status": "success",
+                "failure_reason": null,
+                "panel_count": 200
+              },
+              "240": {
+                "eval_id": "eval_7e1d2047ddfd4d4ab38329e6d086dc68",
+                "status": "success",
+                "failure_reason": null,
+                "panel_count": 240
+              },
+              "200_repeat": {
+                "eval_id": "eval_ba4bd8aa8fc2430f97f7f89a0cac7085",
+                "status": "success",
+                "failure_reason": null,
+                "panel_count": 200
+              }
+            },
+            "quality": {
+              "all_target_points_valid": true,
+              "panel_convergence": true,
+              "repeatability": true,
+              "transition_cp_screening": true,
+              "passed": true,
+              "panel_cd_difference": 0.0,
+              "panel_threshold": 3.83e-05,
+              "repeat_cd_difference": 0.0,
+              "repeat_threshold": 1e-05,
+              "epsilon": 1e-05,
+              "epsilon_components": [
+                0.0,
+                0.0,
+                0.0,
+                1e-05
+              ],
+              "gate_roundoff_tolerance_cd": 1.3606893389805919e-17,
+              "epsilon_is_statistical_confidence_interval": false
+            },
+            "surrogate_quality_passed": false,
+            "boundary_hits": {
+              "m": false,
+              "p": false,
+              "t": false
+            },
+            "scope": "Two-dimensional XFOIL at frozen conditions; numerical comparison scale, not experimental/RANS/3D validation."
+          },
+          "authorized_reviews_rejected": 6,
+          "report_sha256": "f09a1ff1a363611735e21c098953f9d5cae2103eea0d5fc6419359ca69c6b816"
+        },
+        "legacy_report_reconstruction": {
+          "status": "success",
+          "checks": {
+            "samples.sqlite": true,
+            "config.frozen.yaml": true,
+            "manifest.json": true,
+            "report.json": true,
+            "baseline_geometry_bytes_unchanged": true,
+            "baseline_geometry_identity_unchanged": true,
+            "legacy_model_readable": true,
+            "legacy_report_rebuilt_in_isolated_copy": true
+          },
+          "sqlite_open_mode": "ro",
+          "no_historical_files_modified": true,
+          "legacy_model_prediction": {
+            "mean_cd": 0.005990001208605823,
+            "sigma_cd": 4.6752159684389073e-07,
+            "training_shape": [
+              25,
+              2
+            ]
+          },
+          "legacy_report_copy": "D:\\codex\\sbo\\runs\\legacy-report-validation-20261023"
+        },
+        "limitations": [
+          "Functional closure is not global reliability or a model-comparison result.",
+          "The original M5 quality gates remain binding and are reported separately.",
+          "External geometry references for 0012/4412/2415 remain pending."
+        ]
+      }
+    },
+    "pilot": {
+      "source": "runs/mpt_screen_20261020_02/domain-screening.json",
+      "source_sha256": "5a5cb6e26b4d67f67a9c53564a2308b3fcbd7cf61596f640f72d734379cd4443",
+      "data": {
+        "status": "success",
+        "complete": true,
+        "coverage": {
+          "requests": 80,
+          "valid": 27,
+          "layers": [
+            {
+              "t_lower": 0.01,
+              "t_upper": 0.1,
+              "upper_inclusive": false,
+              "requests": 11,
+              "geometry_invalid": 0,
+              "process_launches": 18,
+              "valid": 4,
+              "solver_failed": 7,
+              "review_rejected": 0,
+              "needs_review": 0,
+              "pending_reviews": 0,
+              "timeouts": 2
+            },
+            {
+              "t_lower": 0.1,
+              "t_upper": 0.2,
+              "upper_inclusive": false,
+              "requests": 10,
+              "geometry_invalid": 0,
+              "process_launches": 11,
+              "valid": 9,
+              "solver_failed": 1,
+              "review_rejected": 0,
+              "needs_review": 0,
+              "pending_reviews": 0,
+              "timeouts": 0
+            },
+            {
+              "t_lower": 0.2,
+              "t_upper": 0.4,
+              "upper_inclusive": false,
+              "requests": 13,
+              "geometry_invalid": 0,
+              "process_launches": 15,
+              "valid": 12,
+              "solver_failed": 1,
+              "review_rejected": 0,
+              "needs_review": 0,
+              "pending_reviews": 0,
+              "timeouts": 0
+            },
+            {
+              "t_lower": 0.4,
+              "t_upper": 0.99,
+              "upper_inclusive": true,
+              "requests": 46,
+              "geometry_invalid": 0,
+              "process_launches": 82,
+              "valid": 2,
+              "solver_failed": 30,
+              "review_rejected": 14,
+              "needs_review": 14,
+              "pending_reviews": 0,
+              "timeouts": 4
+            }
+          ],
+          "uniform_lhs_requests": 64,
+          "uniform_lhs_valid": 23,
+          "uniform_lhs_success_fraction": 0.359375,
+          "test_requests": 0,
+          "test_valid": 0,
+          "test_success_fraction": null,
+          "stratum_means_are_not_global_estimate": true
+        },
+        "budget": {
+          "sequential_launches": 0,
+          "process_launches": 135,
+          "pending_launch_reservations": 0,
+          "distinct_standard_designs": 80,
+          "max_process_launches": 300,
+          "max_distinct_standard_designs": 180,
+          "reserved_final_verification_launches": 24
+        },
+        "calibration_status": "pending",
+        "unresolved_gates": [
+          "training sample learning curve",
+          "wide-domain LOO threshold applicability",
+          "manual-review thresholds"
+        ],
+        "scope": "Pilot solver coverage only; no global feasibility or optimality certification. Pilot labels are excluded from formal tests."
+      }
+    },
+    "initial_trial": {
+      "source": "runs/mpt_trial_20261020_01/report.json",
+      "source_sha256": "90d535e079d9e293bf2be763066d23826b015de511658cab48a310ae6fd75363",
+      "data": {
+        "status": "incomplete",
+        "budget": {
+          "sequential_launches": 12,
+          "process_launches": 139,
+          "pending_launch_reservations": 0,
+          "distinct_standard_designs": 82,
+          "max_process_launches": 300,
+          "max_distinct_standard_designs": 180,
+          "reserved_final_verification_launches": 24
+        },
+        "m5_passed": false,
+        "diagnostic_reason": "ValueError: M5 independent verification has not completed",
+        "optimization": {
+          "status": "stopped",
+          "stop_reason": "sequential_launch_budget",
+          "successful_sequential_points": 0,
+          "current_model_id": "iter_000",
+          "loop_updated": false
+        },
+        "test_coverage": {
+          "requests": 32,
+          "accepted": 13,
+          "failed": 19
+        },
+        "test_labels_unsealed": false,
+        "numerical_evidence_status": "no_successful_sequential_update",
+        "recommendation": null
+      }
+    },
+    "recovery_trial": {
+      "source": "runs/mpt_recovery_20261023_01/report.json",
+      "source_sha256": "f09a1ff1a363611735e21c098953f9d5cae2103eea0d5fc6419359ca69c6b816",
+      "data": {
+        "status": "failed",
+        "budget": {
+          "sequential_launches": 12,
+          "process_launches": 151,
+          "pending_launch_reservations": 0,
+          "distinct_standard_designs": 84,
+          "max_process_launches": 300,
+          "max_distinct_standard_designs": 180,
+          "reserved_final_verification_launches": 24
+        },
+        "m5_passed": false,
+        "optimization": {
+          "status": "success",
+          "stop_reason": "sequential_launch_budget",
+          "successful_sequential_points": 3,
+          "current_model_id": "iter_003",
+          "loop_updated": true
+        },
+        "test_coverage": {
+          "requests": 32,
+          "accepted": 13,
+          "failed": 19
+        },
+        "test_labels_unsealed": true,
+        "numerical_evidence_status": "closure_completed_with_quality_limits",
+        "p4_acceptance": {
+          "status": "passed",
+          "checks": {
+            "successful_new_solve_and_model_update": true,
+            "frozen_model_and_candidates": true,
+            "fixed_test_diagnostics_after_freeze": true,
+            "independent_verification_executed": true
+          },
+          "numerical_quality_passed": false,
+          "scope": "Amendment 01-P4 functional closure; quality and certified improvement remain separate gates."
+        },
+        "recommendation": {
+          "config_hash": "db12e61471821325e28b7cf4fe7410ae6d1d6824c79ee3918c653ac8c307b1b5",
+          "freeze_hash": "2db4efe305af5dc3d183f2388313f2f55d911acf76ce0d1d582ceea79f5ef62f",
+          "design_id": "e05f54691ca06710046e0d7450c0fa24bf9dd8032833bb9bd0e91ccd6050bb6d",
+          "m": 0.021482597455759644,
+          "p": 0.6499999841605609,
+          "t": 0.06500000025954267,
+          "reason": "certified_improvement",
+          "geometry_hash": "a242f478eb98188d7f4797e31ce6a7219d02517eba023e90da2d6ce32a808139",
+          "file_sha256": "eff729b682452c9e609d7d8d43f7a7b08d9aea6880e333378fc0ae4f20c031d3",
+          "generator_version": "naca4-analytic-v1",
+          "independent_evaluations": {
+            "160": {
+              "eval_id": "eval_bc9b09fc81f74c1e821bd041a8b9a686",
+              "status": "success",
+              "failure_reason": null,
+              "panel_count": 160
+            },
+            "200": {
+              "eval_id": "eval_04e6c212ed294e72b3cdadd3a8cf8b3a",
+              "status": "success",
+              "failure_reason": null,
+              "panel_count": 200
+            },
+            "240": {
+              "eval_id": "eval_7e1d2047ddfd4d4ab38329e6d086dc68",
+              "status": "success",
+              "failure_reason": null,
+              "panel_count": 240
+            },
+            "200_repeat": {
+              "eval_id": "eval_ba4bd8aa8fc2430f97f7f89a0cac7085",
+              "status": "success",
+              "failure_reason": null,
+              "panel_count": 200
+            }
+          },
+          "quality": {
+            "all_target_points_valid": true,
+            "panel_convergence": true,
+            "repeatability": true,
+            "transition_cp_screening": true,
+            "passed": true,
+            "panel_cd_difference": 0.0,
+            "panel_threshold": 3.83e-05,
+            "repeat_cd_difference": 0.0,
+            "repeat_threshold": 1e-05,
+            "epsilon": 1e-05,
+            "epsilon_components": [
+              0.0,
+              0.0,
+              0.0,
+              1e-05
+            ],
+            "gate_roundoff_tolerance_cd": 1.3606893389805919e-17,
+            "epsilon_is_statistical_confidence_interval": false
+          },
+          "surrogate_quality_passed": false,
+          "boundary_hits": {
+            "m": false,
+            "p": false,
+            "t": false
+          },
+          "scope": "Two-dimensional XFOIL at frozen conditions; numerical comparison scale, not experimental/RANS/3D validation."
+        }
+      }
+    }
+  }
+}

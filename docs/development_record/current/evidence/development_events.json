@@ -1,0 +1,124 @@
+{
+  "archive_date": "2026-12-30",
+  "events": [
+    {
+      "id": "I01",
+      "local_date_or_range": "2026-10-14/15",
+      "title": "首次归档与文字优化",
+      "source_kind": "public_messages.json",
+      "source_ref": "basic_implementation_and_archive",
+      "scope": "历史需求与归档文本；没有新气动试验"
+    },
+    {
+      "id": "I02",
+      "local_date_or_range": "2026-10-15",
+      "title": "归档首次入库与目录说明",
+      "source_kind": "git",
+      "source_ref": "4d27a30",
+      "scope": "本机历史元数据忽略；目录层级没有改变"
+    },
+    {
+      "id": "I03",
+      "local_date_or_range": "2026-10-20",
+      "title": "三份增量设计确定范围",
+      "source_kind": "legacy_chapter_01_section_1.9",
+      "source_ref": "amendment_01/02/03",
+      "scope": "只有 Amendment 01 后续实施；增量规划本地源文件缺失"
+    },
+    {
+      "id": "I04",
+      "local_date_or_range": "2026-10-20",
+      "title": "P1/P2 三变量契约、采样与账本",
+      "source_kind": "public_messages.json",
+      "source_ref": "amendment_implementation",
+      "scope": "对称规范与原请求同时记录；训练与固定测试分离"
+    },
+    {
+      "id": "I05",
+      "local_date_or_range": "2026-10-20",
+      "title": "预检锁导出失败与新先导",
+      "source_kind": "run_summaries.json",
+      "source_ref": "pilot",
+      "scope": "保留失败 run；80 请求、135 启动、27 成功"
+    },
+    {
+      "id": "I06",
+      "local_date_or_range": "2026-10-20/21",
+      "title": "冻结试跑与首轮 P4 负结果",
+      "source_kind": "run_summaries.json",
+      "source_ref": "initial_trial",
+      "scope": "139 启动、零成功序贯更新，测试未解封，无独立复核"
+    },
+    {
+      "id": "I07",
+      "local_date_or_range": "2026-10-21",
+      "title": "学习问答与旧实验边界澄清",
+      "source_kind": "public_messages.json",
+      "source_ref": "learning_and_method_explanation",
+      "scope": "学习解释不是新增数值证据"
+    },
+    {
+      "id": "I08",
+      "local_date_or_range": "2026-10-23",
+      "title": "P4 复查、有界回退与新协议",
+      "source_kind": "public_messages.json",
+      "source_ref": "amendment_implementation",
+      "scope": "保留中断 turn 和旧失败试跑；独立新运行"
+    },
+    {
+      "id": "I09",
+      "local_date_or_range": "2026-10-23",
+      "title": "修复后闭环、测试与质量限制",
+      "source_kind": "run_summaries.json",
+      "source_ref": "recovery_trial",
+      "scope": "3 成功新增，151 启动，闭环 passed 而 m5_passed=false"
+    },
+    {
+      "id": "I10",
+      "local_date_or_range": "2026-12-01",
+      "title": "方案及增量设计过程后补写作",
+      "source_kind": "legacy_chapter_01_section_1.9",
+      "source_ref": "existing_dated_archive_notes",
+      "scope": "后补归档日期不当作最初开发日期"
+    },
+    {
+      "id": "I11",
+      "local_date_or_range": "2026-12-30",
+      "title": "代码/文档分两次入库并更新仓库地址",
+      "source_kind": "git",
+      "source_ref": "6e4b70f/0e9041c",
+      "scope": "现址 foamfox/sbo；本轮未重跑历史测试"
+    },
+    {
+      "id": "I12",
+      "local_date_or_range": "2026-12-30",
+      "title": "当前版文档与证据增量整理",
+      "source_kind": "current_archive",
+      "source_ref": "implementation_base_0e9041c",
+      "scope": "仅文档、静态核对和历史证据摘录；旧章节与 raw 保留"
+    }
+  ],
+  "git_history_before_this_documentation_commit": [
+    {
+      "commit": "0e9041c6be7fde9a9e66f63b801126cd2c7d0c8d",
+      "author_date": "2026-12-30T10:01:46+08:00",
+      "subject": "docs: add extension plans, onboarding guide and optimization summary"
+    },
+    {
+      "commit": "6e4b70fec55650084a4119d34b09d6b78f801c60",
+      "author_date": "2026-12-30T10:01:26+08:00",
+      "subject": "feat: extend NACA4 optimization to m/p/t with recovery"
+    },
+    {
+      "commit": "4d27a304659264699337820da25d9b0ce1a7d0e4",
+      "author_date": "2026-10-15T10:58:08+08:00",
+      "subject": "docs: add development archive and directory guides"
+    },
+    {
+      "commit": "d670b51fb0bc1089f46677e6852a055902c28dee",
+      "author_date": "2026-10-14T22:57:01+08:00",
+      "subject": "Initial commit"
+    }
+  ],
+  "dates_note": "Dates describe source events when available; Git author dates describe commit time. The present archive commit is created after this manifest."
+}

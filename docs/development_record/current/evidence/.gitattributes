@@ -1,0 +1,2 @@
+# Preserve the exact bytes of copied historical JUnit evidence.
+*.xml -text
