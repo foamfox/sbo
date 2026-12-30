@@ -4,6 +4,8 @@
 
 开发过程、软件架构、实际执行流程、SBO 数学流程和文件职责见[项目开发归档](docs/development_record/README.md)。
 
+首次接手项目可按[本科生上手路线图](docs/本科生上手路线图.md)学习：包含环境与完整运行命令、10 天学习计划、源码阅读顺序、算法与恢复练习，以及新增功能的修改位置和验收标准。
+
 ## 运行预检
 
 在项目根目录执行：
@@ -179,3 +181,9 @@ python -m pytest -m integration
 ```
 
 集成测试使用配置中的真实 XFOIL，可执行文件缺失时明确跳过，不代表部署预检通过。测试产生的独立运行目录和已脱敏的真实会话 fixture 都与正式实验隔离。
+
+## NACA4 m/p/t 扩展
+
+Amendment 01 的 P1–P4 代码、配置、专项测试、先导恢复命令与正式协议冻结流程见[实施与验收](docs/amendment_01_implementation.md)。真实先导和正式数值验收状态与软件测试结果分别记录，v1 实验入口继续保留。
+
+P4 的失败恢复修复、独立协议与重新验收见 [P1–P4 复查记录](docs/amendment_01_recheck.md)。旧失败试验保留，新配置为 `configs/naca4_mpt_recovery.yaml`。

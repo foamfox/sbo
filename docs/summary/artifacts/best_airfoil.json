@@ -1,0 +1,64 @@
+{
+  "config_hash": "8400c68c76e2fc7056eb6463088efa3f741d0897efb868f44789a75d7cce89b9",
+  "freeze_hash": "fb8a34c7faedfc20889ecc82e9ad5ceb5a0c75923af21a870a05fd452ee6b247",
+  "design_id": "c28e1fe2d841cac6eb5a11df1793f7c6dcae3f8edb26cc55641c0f77033999ac",
+  "m": 0.024420712821516033,
+  "p": 0.4881333427216427,
+  "t": 0.12,
+  "reason": "certified_improvement",
+  "geometry_hash": "db6942c65f04803a0cc8fc985f6f9658f1a62c9790b897972b00d594f7b5e267",
+  "file_sha256": "d7ae8939cd02c5e99660a52807efc4514484985a96cd13020f2b9a1dd8bc6f50",
+  "generator_version": "naca4-analytic-v1",
+  "independent_evaluations": {
+    "160": {
+      "eval_id": "eval_2de5d1038b584240b659842d73c63ab6",
+      "status": "success",
+      "failure_reason": null,
+      "panel_count": 160
+    },
+    "200": {
+      "eval_id": "eval_a623959019ab489ba686b9300695a48b",
+      "status": "success",
+      "failure_reason": null,
+      "panel_count": 200
+    },
+    "240": {
+      "eval_id": "eval_13ae78b03e5e43f39f1ba5a23e521ac4",
+      "status": "success",
+      "failure_reason": null,
+      "panel_count": 240
+    },
+    "200_repeat": {
+      "eval_id": "eval_fb40f7920a924fc6a7c9f625654c3f62",
+      "status": "success",
+      "failure_reason": null,
+      "panel_count": 200
+    }
+  },
+  "quality": {
+    "all_target_points_valid": true,
+    "panel_convergence": true,
+    "repeatability": true,
+    "transition_cp_screening": true,
+    "passed": true,
+    "panel_cd_difference": 0.0,
+    "panel_threshold": 5.45e-05,
+    "repeat_cd_difference": 0.0,
+    "repeat_threshold": 1e-05,
+    "epsilon": 1e-05,
+    "epsilon_components": [
+      9.999999999999593e-06,
+      0.0,
+      0.0,
+      1e-05
+    ],
+    "gate_roundoff_tolerance_cd": 1.936228954946273e-17,
+    "epsilon_is_statistical_confidence_interval": false
+  },
+  "surrogate_quality_passed": true,
+  "boundary_hits": {
+    "m": false,
+    "p": false
+  },
+  "scope": "Two-dimensional XFOIL at frozen conditions; numerical comparison scale, not experimental/RANS/3D validation."
+}
