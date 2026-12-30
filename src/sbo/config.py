@@ -228,6 +228,79 @@ _SCHEMA = {'design.variables': 'list',
  'runtime.needs_review.auto_accept': 'bool'}
 
 
+_MPT_SCHEMA = {
+    "problem.id": "str", "problem.objective.metric": "str", "problem.objective.direction": "str",
+    "design.canonicalization": "str", "surrogate.family": "str", "surrogate.config_id": "str",
+    "sampling.initial_lhs_points": "int", "sampling.reference_designs": "list", "sampling.test_requests": "int",
+    "sampling.test_failure_policy": "str", "sampling.max_training_requests": "int",
+    "sampling.minimum_test_evidence": "int", "budget.max_sequential_launches": "int",
+    "reference.manifest": "str", "acquisition.face_points": "int",
+    "acquisition.de.maxiter": "int", "acquisition.de.popsize": "int", "acquisition.de.tol": "float",
+    "acquisition.de.atol": "float", "acquisition.de.polish": "bool", "acquisition.de.workers": "int",
+    "acquisition.de.updating": "str", "screening.lhs_points": "int", "screening.seed": "int",
+    "screening.max_process_launches": "int", "protocol.mode": "str", "protocol.screening_run": "str",
+    "protocol.screening_sha256": "str", "protocol.calibration_status": "str",
+}
+
+
+def _validate_mpt(data):
+    from .design import canonicalize_design, initial_training_count
+    from .surrogate import validate_gp_settings
+    from .acquisition import validate_acquisition_settings
+    d, sampling, budget = data["design"], data["sampling"], data["budget"]
+    if (d["variables"] != ["m", "p", "t"] or d["canonicalization"] != "naca4-symmetric-p05-v1"
+            or not d["continuous_parameters"]):
+        raise ConfigurationError("v2 requires ordered continuous m/p/t and symmetric canonicalization")
+    if data["problem"]["objective"] != {"metric": "cd", "direction": "minimize"} or not data["problem"]["id"].strip():
+        raise ConfigurationError("v2 supports only minimizing CD with a nonempty problem ID")
+    bounds = d["bounds"]
+    if (len(bounds) != 3 or any(len(b) != 2 for b in bounds)
+            or not 0 <= bounds[0][0] < bounds[0][1] <= .09
+            or not .1 <= bounds[1][0] <= .5 <= bounds[1][1] <= .9
+            or not .01 <= bounds[2][0] < bounds[2][1] <= .99):
+        raise ConfigurationError("v2 bounds must lie inside the declared NACA4 domain and contain canonical p=.5")
+    if data["surrogate"]["family"] != "gpr" or not data["surrogate"]["config_id"].strip():
+        raise ConfigurationError("direction one requires an explicitly identified gpr")
+    refs = sampling["reference_designs"]
+    identities = [canonicalize_design(p, data).design_id for p in refs]
+    baseline = canonicalize_design(d["baseline"], data).design_id
+    if len(refs) != len(set(identities)) or baseline not in identities:
+        raise ConfigurationError("references must be physically distinct and contain baseline exactly once")
+    for key in ("initial_lhs_points", "test_requests", "max_training_requests", "minimum_test_evidence"):
+        if sampling[key] <= 0:
+            raise ConfigurationError(f"sampling.{key} must be positive")
+    if (sampling["test_failure_policy"] != "retain_without_replacement"
+            or data["doe"]["initial_points"] != sampling["initial_lhs_points"]
+            or data["doe"]["holdout_points"] != sampling["test_requests"]
+            or sampling["max_training_requests"] < initial_training_count(data)
+            or sampling["minimum_test_evidence"] > sampling["test_requests"]):
+        raise ConfigurationError("inconsistent v2 sampling quotas/policy")
+    if data["verification"]["candidate_count"] != 2:
+        raise ConfigurationError("v2 reserves at most baseline plus two final candidates")
+    if (budget["max_sequential_launches"] <= 0 or budget["reserved_final_verification_launches"] < 24
+            or budget["max_planned_valid_standard_designs"] < initial_training_count(data) + sampling["test_requests"]
+            or budget["max_distinct_standard_designs"] < initial_training_count(data) + sampling["test_requests"]):
+        raise ConfigurationError("inconsistent v2 launch/design budgets or verification reserve")
+    screen, protocol = data["screening"], data["protocol"]
+    if (screen["lhs_points"] != 64 or screen["seed"] < 0 or screen["max_process_launches"] <= 0
+            or screen["max_process_launches"] > budget["max_process_launches"]):
+        raise ConfigurationError("screening requires 64 fixed LHS requests and an explicit hard cap")
+    if protocol["mode"] not in ("screening", "functional_trial", "formal"):
+        raise ConfigurationError("unsupported protocol mode")
+    if protocol["calibration_status"] not in ("pending", "frozen"):
+        raise ConfigurationError("unsupported protocol calibration status")
+    if protocol["mode"] == "formal" and (protocol["calibration_status"] != "frozen"
+            or not protocol["screening_run"] or len(protocol["screening_sha256"]) != 64):
+        raise ConfigurationError("formal runs require frozen screening evidence")
+    if "calibration_file" in protocol and (protocol["mode"] != "formal"
+            or not Path(protocol["calibration_file"]).is_absolute()):
+        raise ConfigurationError("protocol.calibration_file requires a formal absolute evidence path")
+    if not Path(data["reference"]["manifest"]).name == data["reference"]["manifest"]:
+        raise ConfigurationError("reference manifest must be a filename inside reference_root")
+    validate_gp_settings(data)
+    validate_acquisition_settings(data)
+
+
 class _UniqueLoader(yaml.SafeLoader):
     pass
 
@@ -292,12 +365,31 @@ def validate_config(values: Mapping[str, Any]) -> dict[str, Any]:
         raise ConfigurationError("configuration must be a mapping")
     data = deepcopy(dict(values))
     leaves = _leaves(data)
-    if set(leaves) != set(_SCHEMA):
+    version = data.get("runtime", {}).get("config_version")
+    if version not in ("1.0", "2.0"):
+        raise ConfigurationError("unsupported runtime.config_version")
+    schema = dict(_SCHEMA)
+    if version == "2.0":
+        for key in ("design.t", "design.objective", "design.direction"):
+            schema.pop(key)
+        for key in list(schema):
+            if key.startswith("gp."):
+                schema["surrogate.settings." + key[3:]] = schema.pop(key)
+        schema.update(_MPT_SCHEMA)
+        # Opt-in revisions: absent blocks retain the exact historical v2 hash
+        # and acquisition behavior; partial/unknown blocks still fail strictly.
+        if "failure_recovery" in data.get("acquisition", {}):
+            schema.update({"acquisition.failure_recovery.method": "str",
+                           "acquisition.failure_recovery.fraction": "float",
+                           "acquisition.failure_recovery.max_steps": "int"})
+        if "calibration_file" in data.get("protocol", {}):
+            schema["protocol.calibration_file"] = "str"
+    if set(leaves) != set(schema):
         raise ConfigurationError(
-            f"configuration fields: missing={sorted(set(_SCHEMA) - set(leaves))}, "
-            f"unknown={sorted(set(leaves) - set(_SCHEMA))}"
+            f"configuration fields: missing={sorted(set(schema) - set(leaves))}, "
+            f"unknown={sorted(set(leaves) - set(schema))}"
         )
-    for path, kind in _SCHEMA.items():
+    for path, kind in schema.items():
         value = leaves[path]
         valid = (kind == "bool" and type(value) is bool
                  or kind == "int" and type(value) is int
@@ -360,13 +452,16 @@ def validate_config(values: Mapping[str, Any]) -> dict[str, Any]:
                 raise ConfigurationError(f"runtime.{name} must be a child directory of project_root")
         if data["acquisition"]["min_normalized_distance"] != data["doe"]["min_normalized_distance"]:
             raise ConfigurationError("DOE and acquisition distance thresholds must agree")
-        gp = data["gp"]
+        from .design import gp_settings
+        gp = gp_settings(data)
         if not (0 < gp["alpha_regularization"] <= gp["alpha_regularization_max"]):
             raise ConfigurationError("invalid GP regularization range")
         schedule = gp["alpha_regularization_schedule"]
         if (not schedule or schedule[0] != gp["alpha_regularization"]
                 or schedule[-1] != gp["alpha_regularization_max"] or list(schedule) != sorted(set(schedule))):
             raise ConfigurationError("regularization schedule must be increasing and span the configured range")
+        if version == "2.0":
+            _validate_mpt(data)
         # All list values must also be JSON-exchangeable and finite.
         canonical_json(data)
     except (ValueError, TypeError, KeyError) as exc:
@@ -408,12 +503,17 @@ def create_run(config: FrozenConfig, run_id: str) -> Path:
         raise ConfigurationError("run_id must be 1..64 ASCII letters/digits/underscores/hyphens")
     if run_id.upper().split(".")[0] in {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1,10)), *(f"LPT{i}" for i in range(1,10))}:
         raise ConfigurationError("run_id cannot be a Windows device name")
+    from .protocol import verify_protocol
+    protocol_hash = verify_protocol(config)
+    reference_hash = file_sha256(Path(config["runtime"]["reference_root"]) / config["reference"]["manifest"]) if protocol_hash else None
     directory = Path(config["runtime"]["runs_root"]) / run_id
     directory.mkdir(parents=True, exist_ok=False)
     frozen_path = directory / "config.frozen.yaml"
     frozen_path.write_text(yaml.safe_dump(config.to_dict(), sort_keys=False, allow_unicode=True), encoding="utf-8")
     write_json(directory / "manifest.json", {
         "run_id": run_id, "config_hash": config.config_hash,
+        **({"protocol_hash": protocol_hash, "protocol_mode": config["protocol"]["mode"],
+            "reference_manifest_sha256": reference_hash} if protocol_hash else {}),
         "config_file_sha256": file_sha256(frozen_path), "status": "planned", "stage": "preflight",
     })
     return directory
@@ -422,6 +522,12 @@ def create_run(config: FrozenConfig, run_id: str) -> Path:
 def verify_run_config(run_dir: str | Path, config: FrozenConfig) -> None:
     directory = Path(run_dir)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    if config["runtime"]["config_version"] == "2.0":
+        from .protocol import verify_protocol
+        if file_sha256(Path(config["runtime"]["reference_root"]) / config["reference"]["manifest"]) != manifest.get("reference_manifest_sha256"):
+            raise ConfigurationError("run reference manifest changed")
+        if verify_protocol(config) != manifest.get("protocol_hash"):
+            raise ConfigurationError("run protocol evidence changed")
     if manifest["config_hash"] != config.config_hash or file_sha256(directory / "config.frozen.yaml") != manifest["config_file_sha256"]:
         raise ConfigurationError("run's frozen configuration or its hash has changed")
     if load_config(directory / "config.frozen.yaml").config_hash != config.config_hash:

@@ -31,6 +31,9 @@ class EvaluationResult:
     geometry_file_sha256: str
     geometry_hash: str
 
+    problem_id: str | None = None
+    physical_context_hash: str | None = None
+
     @property
     def usable_for_training(self) -> bool:
         return (self.status == "success" and self.split == "train"

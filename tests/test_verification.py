@@ -38,6 +38,7 @@ def shape(role, values, config):
 
 def test_metrics_and_resolution_limited_r2(config):
     metrics = holdout_metrics([.006, .007], [.0061, .0068], [.0001, .0001], config, .006)
+    assert "request_count" not in metrics  # v1 frozen holdout snapshots retain their original schema.
     assert metrics["mae"] == pytest.approx(.00015)
     assert metrics["rmse"] == pytest.approx(np.sqrt(2.5e-8))
     assert metrics["max_absolute_error"] == pytest.approx(.0002)

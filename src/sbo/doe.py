@@ -9,6 +9,7 @@ from uuid import uuid4
 import numpy as np
 from scipy.spatial.distance import pdist
 
+from .design import canonicalize_design, initial_training_count, is_mpt, unit_vector
 from .config import canonical_json, write_json
 from .evaluator import Evaluator
 from .sampling import initial_plan, normalize, replace_slot
@@ -17,28 +18,32 @@ from .stages import (StageIncomplete, checkpoint_failure, prerequisites, receipt
 
 
 def _reserve_design(store, slot, config):
-    m, p = slot["design"]
-    t = config["design"]["t"]
-    identity = sha256(canonical_json([float(m).hex(), float(p).hex(), float(t).hex()]).encode("ascii")).hexdigest()
-    store.register_design({"design_id": identity, "m": m, "p": p, "t": t,
-                           "u_m": slot["u"][0], "u_p": slot["u"][1], "split": slot["split"]})
+    record = canonicalize_design(slot["design"], config)
+    m, p = record.x[:2]
+    t = record.x[2] if is_mpt(config) else config["design"]["t"]
+    store.register_design({"design_id": record.design_id, "m": m, "p": p, "t": t,
+        "u_m": record.u[0], "u_p": record.u[1], "split": slot["split"],
+        **({"u_t": record.u[2], "x": record.x, "u": record.u, "design_space_hash": record.design_space_hash} if is_mpt(config) else {})})
 
 
 def _plot(directory, plan, config):
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
-    figure, axis = plt.subplots(figsize=(7, 6), constrained_layout=True)
+    figure = plt.figure(figsize=(7, 6), constrained_layout=True)
+    axis = figure.add_subplot(111, projection="3d" if is_mpt(config) else None)
     for split, marker, label in (("train", "o", "Training DOE"), ("holdout", "x", "Reserved holdout (coordinates only)")):
         points = np.array([slot["u"] for slot in plan["slots"] if slot["split"] == split])
-        axis.scatter(points[:, 0], points[:, 1], marker=marker, label=label)
+        axis.scatter(*points.T, marker=marker, label=label)
     baseline = normalize([config["design"]["baseline"]], config["design"]["bounds"])[0]
     axis.scatter(*baseline, marker="*", s=150, label="Reused baseline")
     failed = [history["u"] for slot in plan["slots"] for history in slot["history"]]
     if failed:
         points = np.asarray(failed)
-        axis.scatter(points[:, 0], points[:, 1], marker="+", label="Failed / replaced coordinates")
+        axis.scatter(*points.T, marker="+", label="Failed / replaced coordinates")
     axis.set(xlabel="Normalized m", ylabel="Normalized p", xlim=(0, 1), ylim=(0, 1), title="M2 design distribution")
+    if is_mpt(config):
+        axis.set(zlabel="Normalized t", zlim=(0, 1))
     axis.grid(alpha=.25)
     axis.legend()
     figure.savefig(directory / "doe.png", dpi=160)
@@ -72,7 +77,7 @@ def run_doe(run_dir: str | Path, *, resume: bool = False, stop_after: int | None
         if state and not resume:
             raise StageIncomplete("DOE already started; use --resume")
         if state is None:
-            occupied = [list(row) for row in evaluator.store.connection.execute("SELECT u_m,u_p FROM designs ORDER BY rowid")]
+            occupied = [unit_vector(row, evaluator.config) for row in evaluator.store.exclusion_coordinates()]
             state = initial_plan(evaluator.config, excluded=occupied)
             state["baseline_eval_id"] = manifest["baseline_eval_id"]
             if len(evaluator.store.training_data()) != 1:
@@ -89,6 +94,13 @@ def run_doe(run_dir: str | Path, *, resume: bool = False, stop_after: int | None
             ordered = sorted(state["slots"], key=lambda slot: slot["split"] == "holdout")
             for slot in ordered:
                 while slot["status"] != "success":
+                    mpt = is_mpt(evaluator.config)
+                    if mpt and slot["split"] == "holdout" and slot["status"] in {"failed", "geometry_invalid"}:
+                        break
+                    if mpt and slot["split"] == "train":
+                        requests = 1 + sum(1 + len(s["history"]) for s in state["slots"] if s["split"] == "train")
+                        if requests > evaluator.config["sampling"]["max_training_requests"]:
+                            raise StageIncomplete("initial_dataset_incomplete: training request cap", "initial_dataset_incomplete")
                     if slot["eval_id"] is None:
                         slot["eval_id"] = "eval_" + uuid4().hex
                     slot["status"] = "running"
@@ -105,14 +117,20 @@ def run_doe(run_dir: str | Path, *, resume: bool = False, stop_after: int | None
                     if result.status == "skipped" or (result.failure_reason or "").startswith("retry_budget_exhausted"):
                         raise StageIncomplete("DOE quota incomplete: " + str(result.failure_reason), "skipped")
                     completed_this_call += 1
-                    if result.status == "failed":
+                    if result.status in {"failed", "geometry_invalid"}:
                         systemic = {"launch_failed", "cleanup_failed", "solver_identity_mismatch", "solver_setting_mismatch", "aborted"}
                         if any(item["runner"].get("status") in systemic for item in result.attempts):
                             raise StageIncomplete("DOE solver/cleanup failure; no replacement launch: " + str(result.failure_reason), "failed")
+                        if mpt and slot["split"] == "holdout":
+                            if stop_after is not None and completed_this_call >= stop_after:
+                                raise StageIncomplete("requested recovery diagnostic boundary reached")
+                            break
                         counts = evaluator.store.budget_snapshot()
                         ordinary_cap = counts["max_process_launches"] - counts["reserved_final_verification_launches"]
                         if counts["distinct_standard_designs"] >= counts["max_distinct_standard_designs"] or counts["process_launches"] >= ordinary_cap:
                             raise StageIncomplete("DOE quota incomplete: replacement budget exhausted", "skipped")
+                        if mpt and requests >= evaluator.config["sampling"]["max_training_requests"]:
+                            raise StageIncomplete("initial_dataset_incomplete: training request cap", "initial_dataset_incomplete")
                         replace_slot(state, slot, evaluator.config)
                         _reserve_design(evaluator.store, slot, evaluator.config)
                         evaluator.store.save_stage("doe", "running", state)
@@ -120,9 +138,9 @@ def run_doe(run_dir: str | Path, *, resume: bool = False, stop_after: int | None
                         raise StageIncomplete("requested recovery diagnostic boundary reached")
             _validate_results(evaluator, state)
             training_count = len(evaluator.store.training_data())
-            expected_train = evaluator.config["doe"]["initial_points"] + 1
+            expected_train = initial_training_count(evaluator.config)
             holdout_count = sum(slot["status"] == "success" and slot["split"] == "holdout" for slot in state["slots"])
-            if training_count != expected_train or holdout_count != evaluator.config["doe"]["holdout_points"]:
+            if training_count != expected_train or (not is_mpt(evaluator.config) and holdout_count != evaluator.config["doe"]["holdout_points"]):
                 raise StageIncomplete("DOE valid-sample quota mismatch", "failed")
             distances = pdist(np.asarray(state["excluded"]))
             minimum = float(distances.min())
@@ -136,6 +154,11 @@ def run_doe(run_dir: str | Path, *, resume: bool = False, stop_after: int | None
                       "minimum_normalized_distance": minimum, "datasets": files,
                       "budget": evaluator.store.budget_snapshot(),
                       "scope": "M2 data collection only; no surrogate fit, candidate ranking or holdout metric."}
+            if is_mpt(evaluator.config):
+                from .screening import export_requests
+                report["coverage"] = export_requests(evaluator, [{"slot_id": "baseline", "role": "baseline",
+                    "split": "train", "design": list(evaluator.config["design"]["baseline"]),
+                    "eval_id": state["baseline_eval_id"], "status": "success", "history": []}, *state["slots"]])
             write_json(evaluator.run_dir / "doe.json", report)
             write_json(evaluator.run_dir / "doe-plan.json", state)
             _plot(evaluator.run_dir, state, evaluator.config)

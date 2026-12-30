@@ -22,6 +22,7 @@ from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import ConstantKernel, Matern
 from threadpoolctl import threadpool_limits
 
+from .design import canonicalize_design, gp_settings, initial_training_count, is_mpt, unit_vector, vector
 from .config import canonical_json, file_sha256, write_json
 from .sampling import normalize
 
@@ -56,23 +57,32 @@ def prepare_training_data(records, config) -> TrainingData:
         raise ValueError("at least two successful standard training designs are required")
     ids, evaluation_ids, physical, labels, selected = [], [], [], [], []
     keys = ("design_id", "eval_id", "m", "p", "t", "u_m", "u_p", "split", "status", "purpose", "config_hash", "panel_count", "cd", "cl")
+    if is_mpt(config):
+        keys += ("u_t",)
+    purposes = {"baseline", "doe", "sequential"}
+    if is_mpt(config) and config["protocol"]["mode"] == "screening":
+        purposes.add("screening")  # Independent pilot learning curves only; no formal/test import.
     for row in rows:
-        if (row["split"] != "train" or row["status"] != "success" or row["purpose"] not in {"baseline", "doe", "sequential"}
+        if (row["split"] != "train" or row["status"] != "success" or row["purpose"] not in purposes
                 or row["config_hash"] != config.config_hash or row["panel_count"] != config["xfoil"]["standard_n"]):
             raise ValueError("nontraining, unaccepted or mixed-configuration/fidelity record")
-        if row["t"] != config["design"]["t"] or not np.isfinite(row["cd"]) or row["cd"] <= 0:
+        if (not is_mpt(config) and row["t"] != config["design"]["t"]) or not np.isfinite(row["cd"]) or row["cd"] <= 0:
             raise ValueError("invalid thickness or CD label")
         if not np.isfinite(row["cl"]) or abs(row["cl"] - config["flow"]["target_cl"]) > config["flow"]["cl_tolerance"]:
             raise ValueError("training target CL is invalid")
+        if is_mpt(config):
+            record = canonicalize_design(vector(row, config), config)
+            if record.design_id != row["design_id"] or tuple(vector(row, config)) != record.x:
+                raise ValueError("training design identity/canonical coordinates differ")
         ids.append(row["design_id"])
         evaluation_ids.append(row["eval_id"])
-        physical.append([row["m"], row["p"]])
+        physical.append(vector(row, config))
         labels.append(row["cd"])
         selected.append({key: row[key] for key in keys})
     if len(set(ids)) != len(ids) or len(set(evaluation_ids)) != len(ids):
         raise ValueError("duplicate training identities")
     x = normalize(physical, config["design"]["bounds"])
-    declared = np.asarray([[row["u_m"], row["u_p"]] for row in selected], dtype=float)
+    declared = np.asarray([unit_vector(row, config) for row in selected], dtype=float)
     if not np.isfinite(declared).all() or not np.allclose(declared, x, rtol=0, atol=1e-14):
         raise ValueError("training coordinates differ from fixed-bound normalization")
     if pdist(x).min() < config["doe"]["min_normalized_distance"]:
@@ -85,7 +95,7 @@ def prepare_training_data(records, config) -> TrainingData:
 
 
 def validate_gp_settings(config) -> None:
-    settings = config["gp"]
+    settings = gp_settings(config)
     required = {"model": "gaussian_process_regressor", "input_normalization": "fixed_design_bounds",
                 "kernel": "constant_times_matern", "matern_nu": 2.5, "ard": True, "normalize_y": True,
                 "white_kernel": False, "prediction_scale": "original_cd", "loo_refit_each_fold": True,
@@ -95,8 +105,8 @@ def validate_gp_settings(config) -> None:
     lengths = np.asarray(settings["length_scale_initial"], dtype=float)
     length_bounds = np.asarray(settings["length_scale_bounds"], dtype=float)
     constant_bounds = np.asarray(settings["constant_value_bounds"], dtype=float)
-    if lengths.shape != (2,) or length_bounds.shape != (2,) or constant_bounds.shape != (2,):
-        raise ValueError("GP requires two ARD lengths and positive bound pairs")
+    if lengths.shape != (len(config["design"]["variables"]),) or length_bounds.shape != (2,) or constant_bounds.shape != (2,):
+        raise ValueError("GP requires one ARD length per variable and positive bound pairs")
     if not np.isfinite(np.r_[lengths, length_bounds, constant_bounds]).all():
         raise ValueError("GP hyperparameters must be finite")
     for bounds in (length_bounds, constant_bounds):
@@ -131,10 +141,13 @@ class SurrogateModel:
 
     def predict_normalized(self, points) -> tuple[np.ndarray, np.ndarray]:
         values = np.asarray(points, dtype=float)
-        if values.ndim != 2 or values.shape[1] != 2 or not len(values) or not np.isfinite(values).all():
-            raise ValueError("prediction coordinates must be nonempty finite Nx2")
+        if values.ndim != 2 or values.shape[1] != len(self.bounds) or not len(values) or not np.isfinite(values).all():
+            raise ValueError("prediction coordinates must be nonempty finite NxD")
         if np.any(values < 0) or np.any(values > 1):
             raise ValueError("prediction outside fixed unit-square bounds")
+        if len(self.bounds) == 3 and self.bounds[0][0] == 0:
+            values = values.copy()
+            values[values[:, 0] == 0, 1] = (.5 - self.bounds[1][0]) / (self.bounds[1][1] - self.bounds[1][0])
         mean, std = self.estimator.predict(values, return_std=True)
         if not np.isfinite(mean).all() or not np.isfinite(std).all() or np.any(std < 0):
             raise ValueError("GP produced invalid original-CD mean/std")
@@ -150,7 +163,7 @@ def fit_gp(data: TrainingData, config) -> SurrogateModel:
     checked = prepare_training_data(data.records, config)
     if checked.data_hash != data.data_hash or not np.array_equal(checked.x, data.x) or not np.array_equal(checked.y, data.y):
         raise ValueError("training snapshot changed before GP fit")
-    settings = config["gp"]
+    settings = gp_settings(config)
     attempts = []
     for alpha in settings["alpha_regularization_schedule"]:
         if alpha > settings["alpha_regularization_max"]:
@@ -182,6 +195,8 @@ def fit_gp(data: TrainingData, config) -> SurrogateModel:
                   "length_scales": np.asarray(estimator.kernel_.k2.length_scale).tolist(), "matern_nu": settings["matern_nu"],
                   "log_marginal_likelihood": likelihood, "training_y_mean": float(np.mean(checked.y)),
                   "training_y_std": float(np.std(checked.y)), "versions": library_versions()}
+        if any(row["purpose"] == "screening" for row in checked.records):
+            record["data_role"] = "pilot_calibration_only"
         model = SurrogateModel(estimator, tuple(tuple(pair) for pair in config["design"]["bounds"]),
                                checked.config_hash, checked.data_hash, checked.design_ids, checked.evaluation_ids, record)
         model.predict_normalized(checked.x)
@@ -222,7 +237,7 @@ def loo_cv(data: TrainingData, config, baseline_cd: float, *, completed_folds=()
                 raise ValueError("LOO checkpoint residual is inconsistent")
         else:
             fitted = fit_gp(training, config)
-            mean, std = fitted.predict([[row["m"], row["p"]]])
+            mean, std = fitted.predict([vector(row, config)])
             fold = {"held_out_design_id": row["design_id"], "held_out_eval_id": row["eval_id"],
                     "training_ids": list(training.design_ids), "training_data_hash": training.data_hash,
                     "observed_cd": row["cd"], "predicted_cd": float(mean[0]), "sigma_cd": float(std[0]),
@@ -250,8 +265,12 @@ def save_model(model: SurrogateModel, directory: Path, config) -> dict:
     metadata = {"model_id": directory.name, "config_hash": model.config_hash, "training_data_hash": model.data_hash,
                 "training_ids": list(model.training_ids), "training_eval_ids": list(model.training_eval_ids),
                 "prediction_scale": "original_cd", "input_normalization": "fixed_design_bounds",
-                "bounds": [list(pair) for pair in model.bounds], "gp_settings": config.to_dict()["gp"],
+                "bounds": [list(pair) for pair in model.bounds], "gp_settings": gp_settings(config.to_dict()),
                 "fit": model.fit_record, "artifact": {"file": "gp.joblib", "sha256": file_sha256(path)}}
+    if is_mpt(config):
+        metadata.update(problem_id=config["problem"]["id"], design_variables=list(config["design"]["variables"]),
+            design_space_hash=canonicalize_design(config["design"]["baseline"], config).design_space_hash,
+            canonicalization=config["design"]["canonicalization"])
     write_json(directory / "metadata.json", metadata)
     return metadata
 

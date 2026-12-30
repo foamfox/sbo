@@ -67,17 +67,20 @@ def check_environment(config):
     import numpy as np
     from sklearn.gaussian_process import GaussianProcessRegressor
     from sklearn.gaussian_process.kernels import ConstantKernel, Matern
-    gp = config["gp"]
+    from sbo.design import gp_settings, is_mpt
+    gp = gp_settings(config)
     kernel = ConstantKernel(gp["constant_value_initial"], gp["constant_value_bounds"]) * Matern(
         length_scale=gp["length_scale_initial"], length_scale_bounds=gp["length_scale_bounds"], nu=gp["matern_nu"])
     # Synthetic dependency probe only: never written into the aerodynamic ledger.
     x = np.array([[0, 0], [0, 1], [1, 0], [1, 1], [.5, .5]], dtype=float)
+    if is_mpt(config):
+        x = np.c_[x, [0., 1., 1., 0., .5]]
     y = np.array([0, 1, 1, 2, 1], dtype=float)
     from threadpoolctl import threadpool_limits
     with warnings.catch_warnings(record=True) as notices, threadpool_limits(limits=1):
         model = GaussianProcessRegressor(kernel=kernel, alpha=gp["alpha_regularization"], normalize_y=gp["normalize_y"],
                                          n_restarts_optimizer=gp["n_restarts_optimizer"], random_state=gp["seed"]).fit(x, y)
-        mean, std = model.predict([[.25, .75]], return_std=True)
+        mean, std = model.predict([[.25, .75, .5]] if is_mpt(config) else [[.25, .75]], return_std=True)
     if not np.isfinite(mean).all() or not np.isfinite(std).all():
         raise RuntimeError("synthetic GP fit/prediction failed")
     return {"python": sys.version.split()[0], "python_executable": sys.executable,
@@ -141,6 +144,21 @@ def export_environment_lock(directory):
                                creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
     (directory / "environment-export.stdout.log").write_bytes(completed.stdout)
     (directory / "environment-export.stderr.log").write_bytes(completed.stderr)
+    if completed.returncode and b"external packages" in completed.stderr:
+        # Conda's explicit exporter rejects editable pip projects. Keep both
+        # package systems explicit instead of discarding the local installation.
+        fallback = subprocess.run([str(interpreter), str(entry), "list", "--prefix", sys.prefix, "--explicit"],
+            capture_output=True, timeout=30, shell=False,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+        pip = subprocess.run([sys.executable, "-m", "pip", "freeze", "--all"], capture_output=True, timeout=30, shell=False,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+        if fallback.returncode or pip.returncode or b"@EXPLICIT" not in fallback.stdout:
+            raise RuntimeError("split Conda/pip lock export failed")
+        lock.write_bytes(fallback.stdout)
+        pip_lock = directory / "environment-pip.lock.txt"
+        pip_lock.write_bytes(pip.stdout)
+        return {"path": str(lock), "sha256": file_sha256(lock), "format": "conda-explicit-plus-pip-freeze",
+                "pip": {"path": str(pip_lock), "sha256": file_sha256(pip_lock)}}
     if completed.returncode or not lock.is_file() or "@EXPLICIT" not in lock.read_text(encoding="utf-8"):
         raise RuntimeError("verified environment lock export failed; see environment-export logs")
     return {"path": str(lock), "sha256": file_sha256(lock)}

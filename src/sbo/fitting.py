@@ -12,6 +12,7 @@ from uuid import uuid4
 import numpy as np
 
 from .acquisition import ACQUISITION_VERSION, propose
+from .design import canonicalize_design, gp_settings, initial_training_count, is_mpt, unit_vector, vector
 from .config import file_sha256, write_json
 from .evaluator import Evaluator, _runner_from_dict
 from .polar import parse_attempt
@@ -31,13 +32,13 @@ def _initial_training(evaluator, manifest):
     expected_ids = {manifest["baseline_eval_id"], *[slot["eval_id"] for slot in doe["slots"]
                     if slot["split"] == "train" and slot["status"] == "success"]}
     records = [row for row in evaluator.store.training_data() if row["eval_id"] in expected_ids]
-    if len(records) != evaluator.config["doe"]["initial_points"] + 1 or len(records) != len(expected_ids):
+    if len(records) != initial_training_count(evaluator.config) or len(records) != len(expected_ids):
         raise RuntimeError("initial model requires the accepted baseline plus all DOE training slots")
     for row in records:
         result = evaluator.store.get_result(row["eval_id"])
         if not result or not result.usable_for_training or not evaluator._cache_valid(result, False):
             raise RuntimeError("training solver artifacts no longer validate: " + row["eval_id"])
-        identity = digest([float(row[key]).hex() for key in ("m", "p", "t")])
+        identity = canonicalize_design(vector(row, evaluator.config), evaluator.config).design_id
         selected = next(item for item in result.attempts if item["attempt_number"] == result.selected_attempt)
         parsed = parse_attempt(_runner_from_dict(selected["runner"]), evaluator.config)
         if (identity != row["design_id"] or result.design_id != identity or parsed.aerodynamics is None
@@ -181,7 +182,7 @@ def run_fit(run_dir: str | Path, *, resume: bool = False, stop_after_folds: int 
         if state is None:
             state = {"model_id": "iter_000", "training_data_hash": data.data_hash,
                      "training_ids": list(data.design_ids), "training_eval_ids": list(data.evaluation_ids),
-                     "excluded": [[row["u_m"], row["u_p"]] for row in evaluator.store.exclusion_coordinates()],
+                     "excluded": [unit_vector(row, evaluator.config) for row in evaluator.store.exclusion_coordinates()],
                      "loo_folds": [], "iteration": evaluator.config["acquisition"]["iteration_start"],
                      "seed": evaluator.config["acquisition"]["seed_base"] + evaluator.config["acquisition"]["iteration_start"],
                      "holdout_labels_used": False, "surrogate_version": SURROGATE_VERSION, "acquisition_version": ACQUISITION_VERSION}

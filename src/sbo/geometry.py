@@ -164,6 +164,8 @@ def naca4_surfaces(
     denominator = np.where(forward, p * p, (1.0 - p) ** 2)
     camber = m / denominator * np.where(forward, 2.0 * p * s - s * s, 1.0 - 2.0 * p + 2.0 * p * s - s * s)
     slope = 2.0 * m * (p - s) / denominator
+    if m == 0:
+        camber, slope = np.zeros_like(s), np.zeros_like(s)
     theta = np.arctan(slope)
     half_thickness = 5.0 * t * (
         0.2969 * np.sqrt(s) - 0.1260 * s - 0.3516 * s**2
@@ -302,6 +304,13 @@ def generate_from_config(
     unsupported conventions and out-of-bounds designs are rejected explicitly.
     The caller owns loading and freezing the full experiment configuration.
     """
+    if config.get("runtime", {}).get("config_version") == "2.0":
+        from .design import canonicalize_design
+        try:
+            record = canonicalize_design(config["design"]["baseline"] if design is None else design, config)
+        except ValueError as exc:
+            raise GeometryError(str(exc)) from exc
+        return generate_airfoil(*record.x, geometry=config["geometry"])
     try:
         definition = config["design"]
         geometry = config["geometry"]

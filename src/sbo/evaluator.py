@@ -30,8 +30,9 @@ import psutil
 
 from .config import FrozenConfig, canonical_json, file_sha256, load_config, verify_run_config, write_json
 from .records import BudgetExhausted, EvaluationResult
+from .design import canonicalize_design, is_mpt, vector
 from .store import SQLiteEvaluationStore
-from .geometry import GeometryResult, generate_from_config
+from .geometry import GeometryError, GeometryResult, generate_from_config
 from .polar import PARSER_VERSION, parse_attempt
 from .xfoil_runner import LaunchEvent, XfoilAttemptResult, XfoilSettings, build_session, run_xfoil
 
@@ -153,7 +154,7 @@ class Evaluator:
         evaluation_id: str | None = None, resume: bool = False,
     ) -> EvaluationResult:
         verify_run_config(self.run_dir, self.config)
-        if split not in {"train", "holdout"} or purpose not in {"baseline", "doe", "sequential", "verification"}:
+        if split not in {"train", "holdout"} or purpose not in {"baseline", "doe", "sequential", "verification", "screening"}:
             raise ValueError("invalid split or evaluation purpose")
         if use_reserved_budget and purpose != "verification":
             raise ValueError("only explicit final verification may spend reserved launches")
@@ -161,18 +162,32 @@ class Evaluator:
             bypass_cache = True
         elif bypass_cache:
             raise ValueError("independent repeats must use purpose='verification'")
-        geometry = generate_from_config(self.config, design)
+        if evaluation_id is not None and not re.fullmatch(r"eval_[A-Za-z0-9_]{1,80}", evaluation_id):
+            raise ValueError("invalid evaluation_id")
         settings = XfoilSettings.from_config(self.config, panel_count=panel_count, save_cp=save_cp)
         if settings.panel_count != self.config["xfoil"]["standard_n"] and purpose != "verification":
             raise ValueError("nonstandard panel counts must have verification purpose")
         if file_sha256(settings.executable) != self.solver_sha256:
             raise ValueError("solver executable changed during the run")
+        design_record = canonicalize_design(self.config["design"]["baseline"] if design is None else design, self.config) if is_mpt(self.config) else None
+        try:
+            geometry = generate_from_config(self.config, design)
+        except GeometryError as exc:
+            if design_record is None:
+                raise
+            return self._geometry_invalid(design_record, str(exc), split, purpose, evaluation_id,
+                settings.panel_count, save_cp, use_reserved_budget)
+
         key = build_cache_key(geometry, self.config, settings, self.solver_sha256)
-        design_id = sha256(canonical_json([geometry.m.hex(), geometry.p.hex(), geometry.t.hex()]).encode("ascii")).hexdigest()
+        design_id = design_record.design_id if design_record else sha256(canonical_json([geometry.m.hex(), geometry.p.hex(), geometry.t.hex()]).encode("ascii")).hexdigest()
         bounds = self.config["design"]["bounds"]
         self.store.register_design({"design_id": design_id, "m": geometry.m, "p": geometry.p, "t": geometry.t,
                                     "u_m": (geometry.m - bounds[0][0]) / (bounds[0][1] - bounds[0][0]),
-                                    "u_p": (geometry.p - bounds[1][0]) / (bounds[1][1] - bounds[1][0]), "split": split})
+                                    "u_p": (geometry.p - bounds[1][0]) / (bounds[1][1] - bounds[1][0]), "split": split,
+                                    **({"u_t": design_record.u[2], "x": design_record.x, "u": design_record.u,
+                                        "design_space_hash": design_record.design_space_hash} if design_record else {})})
+        if design_record:
+            self.store.event("design_requested", evaluation_id or "", design_record.to_dict())
         existing_request = None
         if evaluation_id is not None:
             if not re.fullmatch(r"eval_[A-Za-z0-9_]{1,80}", evaluation_id):
@@ -194,7 +209,7 @@ class Evaluator:
             cached = self.store.latest(key)
             if cached and cached.status in {"success", "needs_review", "failed"}:
                 if cached.status == "success" and save_cp:
-                    selected = next(record for record in cached.attempts if record["attempt_number"] == cached.selected_attempt)
+                    selected = next(item for item in cached.attempts if item["attempt_number"] == cached.selected_attempt)
                     if selected.get("pressure") is None:
                         raise ValueError("cached point has no Cp output; use verification purpose for an independent pressure evaluation")
                 if cached.status == "success" and not self._cache_valid(cached, save_cp):
@@ -224,7 +239,7 @@ class Evaluator:
             self.store.begin_evaluation({"eval_id": eval_id, "design_id": design_id, "cache_key": key,
                 "config_hash": self.config.config_hash, "panel_count": settings.panel_count, "purpose": purpose,
                 "split": split, "save_cp": save_cp, "use_reserved_budget": use_reserved_budget,
-                "design": [geometry.m, geometry.p], "started_at_utc": started})
+                "design": list(design_record.x) if design_record else [geometry.m, geometry.p], "started_at_utc": started})
         attempts: list[dict[str, Any]] = []
 
         def finish(status, reason=None, selected=None, aerodynamic=None):
@@ -232,6 +247,8 @@ class Evaluator:
                 eval_id, design_id, self.config.config_hash, key, split, purpose, fidelity, status, reason,
                 selected, aerodynamic, tuple(attempts), False, started, _now(), directory,
                 directory / "result.json", geometry.file_sha256, geometry.geometry_hash,
+                problem_id=self.config["problem"]["id"] if is_mpt(self.config) else None,
+                physical_context_hash=self.physical_context_hash(settings.panel_count) if is_mpt(self.config) else None,
             )
             write_json(result.result_path, result.to_dict())
             self.store.finish_evaluation(result)
@@ -296,6 +313,45 @@ class Evaluator:
             if runner.status in {"launch_failed", "cleanup_failed", "solver_identity_mismatch", "solver_setting_mismatch", "aborted"}:
                 return finish("failed", runner.failure_reason or parsed.failure_reason)
         return finish("failed", attempts[-1].get("polar", {}).get("failure_reason", "attempt_budget_exhausted_after_interruption"))
+
+    def physical_context_hash(self, panel_count=None):
+        from .polar import PARSER_VERSION
+        c = self.config.to_dict()
+        # Physical/acceptance context intentionally excludes surrogate, seeds and budgets.
+        return sha256(canonical_json({"geometry": c["geometry"], "flow": c["flow"],
+            "solver": {k: v for k, v in c["xfoil"].items() if k != "executable"},
+            "solver_sha256": self.solver_sha256, "panel_count": panel_count or self.config["xfoil"]["standard_n"],
+            "parser_version": PARSER_VERSION, "acceptance": c["quality"]["manual_review"]}).encode()).hexdigest()
+
+    def _geometry_invalid(self, record, reason, split, purpose, evaluation_id, panel_count, save_cp, use_reserved_budget):
+        # Domain validation happened before topology generation; no solver attempt exists.
+        if evaluation_id and self.store.has_evaluation(evaluation_id):
+            old = self.store.get_result(evaluation_id)
+            request = self.store.get_request(evaluation_id)
+            if (old and old.design_id == record.design_id and old.purpose == purpose and old.split == split
+                    and request["panel_count"] == panel_count and request["save_cp"] == save_cp
+                    and request["use_reserved_budget"] == use_reserved_budget):
+                return old
+            raise ValueError("geometry failure resume identity mismatch")
+        self.store.register_design({"design_id": record.design_id, **dict(zip(("m", "p", "t"), record.x)),
+            **dict(zip(("u_m", "u_p", "u_t"), record.u)), "x": record.x, "u": record.u,
+            "design_space_hash": record.design_space_hash, "split": split})
+        eid = evaluation_id or "eval_" + uuid4().hex
+        directory = self.run_dir / "evaluations" / eid
+        directory.mkdir(parents=True, exist_ok=False)
+        stamp = _now()
+        key = sha256(canonical_json([self.config.config_hash, record.design_id, panel_count, "geometry_invalid"]).encode()).hexdigest()
+        self.store.event("design_requested", eid, record.to_dict())
+        self.store.begin_evaluation({"eval_id": eid, "design_id": record.design_id, "cache_key": key,
+            "config_hash": self.config.config_hash, "panel_count": panel_count, "save_cp": save_cp,
+            "use_reserved_budget": use_reserved_budget, "purpose": purpose, "split": split, "design": list(record.x), "started_at_utc": stamp})
+        result = EvaluationResult(eid, record.design_id, self.config.config_hash, key, split, purpose,
+            {"panel_count": panel_count, "standard_panel_count": self.config["xfoil"]["standard_n"]},
+            "geometry_invalid", reason, None, None, (), False, stamp, stamp, directory, directory / "result.json", "", "",
+            self.config["problem"]["id"], self.physical_context_hash(panel_count))
+        write_json(result.result_path, result.to_dict())
+        self.store.finish_evaluation(result)
+        return result
 
     def _recover_attempt(self, row, directory, geometry, panel_count, save_cp):
         """A stale running PID is identified by creation time; no unrelated PID is killed."""

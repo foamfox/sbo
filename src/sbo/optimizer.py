@@ -16,6 +16,7 @@ from uuid import uuid4
 import numpy as np
 
 from .acquisition import propose
+from .design import canonicalize_design, gp_settings, initial_training_count, is_mpt, unit_vector, vector
 from .config import file_sha256, write_json
 from .evaluator import Evaluator, _runner_from_dict
 from .fitting import _plots, _validate_proposal, _write_csv, run_fit
@@ -27,6 +28,28 @@ from .surrogate import (SurrogateFitError, digest, fit_gp, load_model, loo_cv,
                         prepare_training_data, save_model)
 
 OPTIMIZER_VERSION = "serial-sbo-v1"
+
+
+def _recovery_context(history, config):
+    """Derive the next bounded recovery step solely from committed outcomes.
+
+    Recomputing this on resume never advances a step or spends a launch. A
+    successful solve or exhausted chain returns control to ordinary global EI.
+    """
+    policy = config["acquisition"].get("failure_recovery") if is_mpt(config) else None
+    if not policy or not history or history[-1]["status"] not in {"failed", "geometry_invalid"}:
+        return {}
+    last = history[-1]
+    previous = last.get("failure_recovery")
+    if previous:
+        step = previous["step"] + 1
+        origin = previous["origin_u"]
+    else:
+        step = 1
+        origin = list(canonicalize_design(vector(last, config), config).u)
+    if step > policy["max_steps"]:
+        return {}
+    return {"recovery_from": origin, "recovery_step": step}
 
 
 def validate_stopping(config):
@@ -48,17 +71,17 @@ def validate_stopping(config):
 def stopping_decision(history, budget, config, initial_best_cd: float, max_pool_ei: float | None) -> dict:
     """Recent W successful additions compare B[n-W] to B[n] (W transitions)."""
     validate_stopping(config)
-    outcomes = [item for item in history if item["status"] in {"success", "failed"}]
+    outcomes = [item for item in history if item["status"] in {"success", "failed", "geometry_invalid"}]
     successes = [item for item in outcomes if item["status"] == "success"]
     n = len(successes)
     consecutive = 0
     for item in reversed(outcomes):
-        if item["status"] != "failed":
+        if item["status"] not in {"failed", "geometry_invalid"}:
             break
         consecutive += 1
     stop = config["stopping"]
     window = stop["failure_rate_window"]
-    failure_rate = sum(item["status"] == "failed" for item in outcomes[-window:]) / window if len(outcomes) >= window else None
+    failure_rate = sum(item["status"] in {"failed", "geometry_invalid"} for item in outcomes[-window:]) / window if len(outcomes) >= window else None
     convergence = stop["convergence"]
     improvement = None
     if n >= convergence["successful_points_window"]:
@@ -66,12 +89,14 @@ def stopping_decision(history, budget, config, initial_best_cd: float, max_pool_
         improvement = float(values[-convergence["successful_points_window"] - 1] - values[-1])
     reason = None
     if consecutive >= stop["max_consecutive_failed_designs"]:
-        reason = "consecutive_failed_designs"
+        reason = "failure_guard" if is_mpt(config) else "consecutive_failed_designs"
     elif failure_rate is not None and failure_rate > stop["max_failure_rate"]:
-        reason = "failure_rate_exceeded"
+        reason = "failure_guard" if is_mpt(config) else "failure_rate_exceeded"
+    elif is_mpt(config) and budget.get("sequential_launches", 0) >= config["budget"]["max_sequential_launches"]:
+        reason = "sequential_launch_budget"
     elif n >= config["budget"]["max_successful_sequential_points"]:
         reason = "max_successful_sequential_points"
-    elif config["doe"]["initial_points"] + 1 + config["doe"]["holdout_points"] + n >= config["budget"]["max_planned_valid_standard_designs"]:
+    elif initial_training_count(config) + config["doe"]["holdout_points"] + n >= config["budget"]["max_planned_valid_standard_designs"]:
         reason = "max_planned_valid_standard_designs"
     elif budget["distinct_standard_designs"] >= budget["max_distinct_standard_designs"]:
         reason = "distinct_design_budget"
@@ -101,7 +126,7 @@ def _verified_data(evaluator, state):
             raise RuntimeError("training solver artifacts no longer validate: " + row["eval_id"])
         selected = next(item for item in result.attempts if item["attempt_number"] == result.selected_attempt)
         parsed = parse_attempt(_runner_from_dict(selected["runner"]), evaluator.config)
-        identity = digest([float(row[name]).hex() for name in ("m", "p", "t")])
+        identity = canonicalize_design(vector(row, evaluator.config), evaluator.config).design_id
         if (identity != row["design_id"] or result.design_id != identity or parsed.aerodynamics is None
                 or row["cd"] != parsed.aerodynamics.cd or row["cl"] != parsed.aerodynamics.cl):
             raise RuntimeError("training labels/coordinates differ from audited solver evidence")
@@ -206,7 +231,7 @@ def _report(evaluator, state, status, reason, *, frozen_budget=None):
     best = state["initial_best"]
     for item in successes:
         if item["cd"] < best["cd"]:
-            best = {"design_id": item["design_id"], "eval_id": item["eval_id"], "m": item["m"], "p": item["p"], "cd": item["cd"]}
+            best = {"design_id": item["design_id"], "eval_id": item["eval_id"], "m": item["m"], "p": item["p"], "t": item.get("t", evaluator.config["design"].get("t")), "cd": item["cd"]}
     report = {"status": status, "stage": "optimize", "stop_reason": reason, "optimizer_version": OPTIMIZER_VERSION,
               "config_hash": evaluator.config.config_hash, "loop_updated": bool(successes),
               "successful_sequential_points": len(successes), "failed_sequential_designs": sum(row["status"] == "failed" for row in history),
@@ -217,8 +242,13 @@ def _report(evaluator, state, status, reason, *, frozen_budget=None):
               "budget_start": state["budget_start"], "budget": frozen_budget or evaluator.store.budget_snapshot(),
               "stopping": state.get("stop_diagnostics"), "holdout_labels_used": False,
               "improvement_certified": False, "scope": "Standard-fidelity sequential updates only; M5 independent verification required."}
+    if is_mpt(evaluator.config):
+        for i, row in enumerate(history):
+            row.update(stage_launches=row["process_launches"] - state["budget_start"]["process_launches"],
+                request_count=i+1, valid_count=sum(r["status"] == "success" for r in history[:i+1]),
+                failed_count=sum(r["status"] in {"failed", "geometry_invalid"} for r in history[:i+1]), stop_reason=reason)
     write_json(evaluator.run_dir / "optimization.json", report)
-    _write_csv(evaluator.run_dir / "history.csv", history, ["iteration", "eval_id", "design_id", "m", "p", "status", "failure_reason",
+    _write_csv(evaluator.run_dir / "history.csv", history, ["iteration", "eval_id", "design_id", "m", "p", "t", "stage_launches", "request_count", "valid_count", "failed_count", "stop_reason", "status", "failure_reason",
                "cd", "best_cd", "best_design_id", "successful_sequence_number", "model_before", "model_after", "selected_attempt", "process_launches"])
     _best_plot(evaluator, state)
     lines = ["# M4 序贯优化记录", "", f"状态：{status}；停止原因：`{reason}`。",
@@ -261,7 +291,7 @@ def run_optimize(run_dir: str | Path, *, resume: bool = False, stop_after_evalua
             initial_best = min(data.records, key=lambda row: (row["cd"], row["design_id"]))
             baseline = next(row for row in data.records if row["eval_id"] == manifest["baseline_eval_id"])
             state = {"optimizer_version": OPTIMIZER_VERSION, "initial_eval_ids": list(data.evaluation_ids),
-                     "initial_best_cd": initial_best["cd"], "initial_best": {key: initial_best[key] for key in ("design_id", "eval_id", "m", "p", "cd")},
+                     "initial_best_cd": initial_best["cd"], "initial_best": {key: initial_best[key] for key in ("design_id", "eval_id", "m", "p", "t", "cd")},
                      "baseline_cd": baseline["cd"], "budget_start": evaluator.store.budget_snapshot(),
                      "history": [], "pending": None, "model_progress": {}, "current_model_id": "iter_000",
                      "training_data_hash": data.data_hash, "successful_sequential_points": 0,
@@ -278,7 +308,7 @@ def run_optimize(run_dir: str | Path, *, resume: bool = False, stop_after_evalua
         if terminal_status is None and state.get("ended_at_utc") and state.get("stop_reason"):
             # Compatibility with a completed v1 checkpoint whose later artifact
             # validation failure changed only its current stage status.
-            normal = state["stop_reason"] not in {"consecutive_failed_designs", "failure_rate_exceeded", "solver_or_cleanup_error"}
+            normal = state["stop_reason"] not in {"consecutive_failed_designs", "failure_rate_exceeded", "solver_or_cleanup_error", "failure_guard"}
             terminal_status = "success" if normal and any(row["status"] == "success" for row in state["history"]) else "stopped"
         terminal = terminal_status is not None
         evaluations_this_call = 0
@@ -327,8 +357,8 @@ def run_optimize(run_dir: str | Path, *, resume: bool = False, stop_after_evalua
                         write_json(path, pending)
                         evaluator.store.event("proposal_projection_restored", pending["eval_id"], {"proposal_file": pending["proposal_file"]})
                     # Fresh exclusions may add unrelated designs; allow only this pending design's own reservation.
-                    point_id = digest([float(pending["proposal"][key]).hex() for key in ("m", "p", "t")])
-                    others = [[row["u_m"], row["u_p"]] for row in evaluator.store.exclusion_coordinates() if row["design_id"] != point_id]
+                    point_id = canonicalize_design(pending["proposal"]["design"], evaluator.config).design_id
+                    others = [unit_vector(row, evaluator.config) for row in evaluator.store.exclusion_coordinates() if row["design_id"] != point_id]
                     if nearest_distances([pending["proposal"]["u"]], others)[0] < evaluator.config["acquisition"]["min_normalized_distance"]:
                         raise RuntimeError("pending proposal became an excluded/too-close design")
                     result = evaluator.evaluate(pending["proposal"]["design"], purpose="sequential",
@@ -337,7 +367,7 @@ def run_optimize(run_dir: str | Path, *, resume: bool = False, stop_after_evalua
                         raise RuntimeError("a cached external design cannot count as a new sequential point")
                     if result.status == "needs_review":
                         raise StageIncomplete("explicit review required for " + result.eval_id, "needs_review")
-                    if result.status not in {"success", "failed", "skipped"}:
+                    if result.status not in {"success", "failed", "skipped", "geometry_invalid"}:
                         raise StageIncomplete("sequential evaluation is incomplete")
                     previous_best = state["history"][-1]["best_cd"] if state["history"] else state["initial_best_cd"]
                     best_id = state["history"][-1]["best_design_id"] if state["history"] else state["initial_best"]["design_id"]
@@ -348,13 +378,15 @@ def run_optimize(run_dir: str | Path, *, resume: bool = False, stop_after_evalua
                         previous_best, best_id = cd, result.design_id
                     successes = sum(row["status"] == "success" for row in state["history"]) + int(result.status == "success")
                     row = {"iteration": pending["iteration"], "eval_id": result.eval_id, "design_id": result.design_id,
-                           "m": pending["proposal"]["m"], "p": pending["proposal"]["p"], "status": result.status,
+                           "m": pending["proposal"]["m"], "p": pending["proposal"]["p"], "t": pending["proposal"]["t"], "status": result.status,
                            "failure_reason": result.failure_reason, "cd": cd, "best_cd": previous_best, "best_design_id": best_id,
                            "successful_sequence_number": successes if result.status == "success" else None,
                            "model_before": pending["proposal"]["model_id"], "model_after": f"iter_{successes:03d}",
                            "selected_attempt": result.selected_attempt, "attempt_count": len(result.attempts),
                            "process_launches": evaluator.store.budget_snapshot()["process_launches"],
                            "proposal_file": pending["proposal_file"]}
+                    if is_mpt(evaluator.config) and "failure_recovery" in evaluator.config["acquisition"]:
+                        row["failure_recovery"] = pending["proposal"].get("failure_recovery")
                     state["history"].append(row)
                     state.update(pending=None, next_iteration=pending["iteration"] + 1)
                     systemic = {"launch_failed", "cleanup_failed", "solver_identity_mismatch", "solver_setting_mismatch", "aborted"}
@@ -379,19 +411,20 @@ def run_optimize(run_dir: str | Path, *, resume: bool = False, stop_after_evalua
                     decision.update(stop=True, reason=state["forced_stop"])
                 if not decision["stop"]:
                     iteration = state["next_iteration"]
-                    excluded = [[row["u_m"], row["u_p"]] for row in evaluator.store.exclusion_coordinates()]
+                    excluded = [unit_vector(row, evaluator.config) for row in evaluator.store.exclusion_coordinates()]
                     if not state["history"] and iteration == evaluator.config["acquisition"]["iteration_start"] and nearest_distances([fit_state["proposal"]["u"]], excluded)[0] >= evaluator.config["acquisition"]["min_normalized_distance"]:
                         proposal = dict(fit_state["proposal"])
                     else:
                         proposal = propose(model, evaluator.config, excluded, f_best=float(data.y.min()), iteration=iteration,
-                            successful_sequential_points=decision["successful_sequential_points"], poor_loo=loo["explore_next_iteration"])
+                            successful_sequential_points=decision["successful_sequential_points"], poor_loo=loo["explore_next_iteration"],
+                            **_recovery_context(state["history"], evaluator.config))
                         proposal.update(model_id=state["current_model_id"], training_data_hash=data.data_hash, config_hash=data.config_hash)
                     decision = stopping_decision(state["history"], evaluator.store.budget_snapshot(), evaluator.config,
                                                  state["initial_best_cd"], proposal["max_pool_ei"])
                 state["stop_diagnostics"] = decision
                 if decision["stop"]:
                     reason = decision["reason"]
-                    normal = reason not in {"consecutive_failed_designs", "failure_rate_exceeded", "solver_or_cleanup_error"}
+                    normal = reason not in {"consecutive_failed_designs", "failure_rate_exceeded", "solver_or_cleanup_error", "failure_guard"}
                     status = "success" if normal and decision["successful_sequential_points"] > 0 else "stopped"
                     state.update(stop_reason=reason, ended_at_utc=datetime.now(timezone.utc).isoformat())
                     state["terminal_budget"] = evaluator.store.budget_snapshot()

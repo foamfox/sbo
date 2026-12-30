@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import numpy as np
 
+from .design import canonicalize_design, is_mpt
 from .config import file_sha256, write_json
 from .evaluator import Evaluator
 from .geometry import generate_from_config, check_geometry
@@ -18,14 +19,30 @@ def geometry_diagnostics(config) -> tuple[dict, np.ndarray]:
     geometry = generate_from_config(config)
     reference_root = Path(config["runtime"]["reference_root"])
     path = reference_root / "naca2412-uiuc.dat"
-    metadata = json.loads(path.with_suffix(".source.json").read_text(encoding="utf-8"))
+    if is_mpt(config):
+        manifest_path = reference_root / config["reference"]["manifest"]
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        identity = canonicalize_design(config["design"]["baseline"], config).design_id
+        entry = next((e for e in manifest["references"] if canonicalize_design(e["design"], config).design_id == identity), None)
+        if entry is None:
+            raise ValueError("baseline has no bound reference-manifest entry")
+        if entry["status"] != "available":
+            return {"passed": geometry.checks.valid, "external_reference_passed": False,
+                "comparison": "analytic_identity_only", "reference": entry,
+                "geometry_hash": geometry.geometry_hash}, geometry.coordinates.copy()
+        path = (reference_root / entry["file"]).resolve()
+        if not path.is_relative_to(reference_root.resolve()):
+            raise ValueError("reference path escapes reference_root")
+        metadata = entry
+    else:
+        metadata = json.loads(path.with_suffix(".source.json").read_text(encoding="utf-8"))
     if file_sha256(path) != metadata["sha256"]:
         raise RuntimeError("independent geometry reference hash mismatch")
     reference = np.loadtxt(path, skiprows=1)
     if not check_geometry(reference).valid or not geometry.checks.valid:
         raise RuntimeError("baseline geometry validation failed")
     # UIUC reference is the NACA 2412, not a template for arbitrary baselines.
-    if not np.allclose([geometry.m, geometry.p, geometry.t], [.02, .4, .12], rtol=0, atol=1e-14):
+    if not is_mpt(config) and not np.allclose([geometry.m, geometry.p, geometry.t], [.02, .4, .12], rtol=0, atol=1e-14):
         raise ValueError("this baseline gate's UIUC reference requires NACA 2412")
     le = int(np.argmin(reference[:, 0]))
     generated_le = geometry.settings.points_per_side - 1
@@ -35,8 +52,10 @@ def geometry_diagnostics(config) -> tuple[dict, np.ndarray]:
         order = np.argsort(analytic[:, 0])
         predicted = np.interp(measured[:, 0], analytic[order, 0], analytic[order, 1])
         errors.append(float(np.max(np.abs(predicted - measured[:, 1]))))
-    threshold = .0002  # Reference ordinates rounded to four decimals, as in M1 geometry QA.
-    return {"passed": max(errors) <= threshold, "max_surface_y_errors": errors,
+    threshold = metadata["surface_y_tolerance"] if is_mpt(config) else .0002
+    if not np.isfinite(threshold) or threshold <= 0:
+        raise ValueError("reference surface tolerance must be positive and finite")
+    return {"passed": max(errors) <= threshold, "external_reference_passed": max(errors) <= threshold, "max_surface_y_errors": errors,
             "threshold_chord_units": threshold, "reference": metadata,
             "geometry_file_sha256": geometry.file_sha256, "geometry_hash": geometry.geometry_hash}, reference
 

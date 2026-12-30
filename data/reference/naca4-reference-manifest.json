@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0",
+  "references": [
+    {
+      "name": "NACA 0012",
+      "design": [
+        0.0,
+        0.5,
+        0.12
+      ],
+      "status": "pending_external_reference",
+      "source": null,
+      "retrieved_at_utc": null,
+      "sha256": null,
+      "file": null,
+      "trailing_edge": "finite coefficient -0.1015",
+      "allowed_comparison": "analytic identity only"
+    },
+    {
+      "name": "NACA 2412",
+      "design": [
+        0.02,
+        0.4,
+        0.12
+      ],
+      "status": "available",
+      "source": "UIUC Airfoil Coordinates Database, NACA 2412",
+      "retrieved_at_utc": "2026-10-13T11:25:56.650795+00:00",
+      "sha256": "dce4261b15ef4177ce80563d5980891178c8ec8cbb1e270f0708a18f28d8bf56",
+      "file": "naca2412-uiuc.dat",
+      "trailing_edge": "finite coefficient -0.1015",
+      "allowed_comparison": "surface ordinate comparison; tolerance 0.0002 chord",
+      "url": "https://m-selig.ae.illinois.edu/ads/coord/naca2412.dat",
+      "purpose": "Independent contour check only; not a deformation template or aerodynamic label.",
+      "surface_y_tolerance": 0.0002
+    },
+    {
+      "name": "NACA 4412",
+      "design": [
+        0.04,
+        0.4,
+        0.12
+      ],
+      "status": "pending_external_reference",
+      "source": null,
+      "retrieved_at_utc": null,
+      "sha256": null,
+      "file": null,
+      "trailing_edge": "finite coefficient -0.1015",
+      "allowed_comparison": "analytic identity only"
+    },
+    {
+      "name": "NACA 2415",
+      "design": [
+        0.02,
+        0.4,
+        0.15
+      ],
+      "status": "pending_external_reference",
+      "source": null,
+      "retrieved_at_utc": null,
+      "sha256": null,
+      "file": null,
+      "trailing_edge": "finite coefficient -0.1015",
+      "allowed_comparison": "analytic identity only"
+    }
+  ]
+}

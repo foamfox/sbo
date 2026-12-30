@@ -11,6 +11,7 @@ import sqlite3
 from typing import Any
 from .config import FrozenConfig, canonical_json, write_json, file_sha256
 from .records import BudgetExhausted, EvaluationResult
+from .design import canonicalize_design, is_mpt, vector
 from .xfoil_runner import LaunchEvent
 
 def _now():
@@ -21,6 +22,10 @@ class SQLiteEvaluationStore:
     VERSION = "m2-ledger-v2"
 
     def __init__(self, run_dir: str | Path, config: FrozenConfig):
+        self.mpt = is_mpt(config)
+        self.config = config
+        if self.mpt:
+            self.VERSION = "mpt-ledger-v3"
         self.run_dir = Path(run_dir).resolve()
         self.config_hash = config.config_hash
         self.limits = dict(config["budget"])
@@ -51,7 +56,7 @@ class SQLiteEvaluationStore:
                   "budget_limits": canonical_json(self.limits), "standard_n": str(self.standard_n)}
         existing = dict(self.connection.execute("SELECT key,value FROM metadata").fetchall())
         legacy = {**wanted, "schema_version": "m1-ledger-v1"}
-        if existing == legacy:
+        if not self.mpt and existing == legacy:
             self.connection.execute("UPDATE metadata SET value=? WHERE key='schema_version'", (self.VERSION,))
             existing = wanted
         if existing and existing != wanted:
@@ -69,6 +74,11 @@ class SQLiteEvaluationStore:
             CREATE TABLE IF NOT EXISTS models (
                 model_id TEXT PRIMARY KEY, config_hash TEXT NOT NULL, record_json TEXT NOT NULL);
         """)
+        if self.mpt:
+            columns = {r[1] for r in self.connection.execute("PRAGMA table_info(designs)")}
+            for name, kind in (("u_t", "REAL"), ("x_json", "TEXT"), ("u_json", "TEXT"), ("design_space_hash", "TEXT")):
+                if name not in columns:
+                    self.connection.execute(f"ALTER TABLE designs ADD COLUMN {name} {kind}")
 
     def close(self) -> None:
         self.connection.close()
@@ -78,12 +88,22 @@ class SQLiteEvaluationStore:
                                 (kind, eval_id, _now(), canonical_json(dict(payload))))
 
     def register_design(self, design: Mapping[str, Any]) -> None:
+        if self.mpt:
+            checked = canonicalize_design(vector(design, self.config), self.config)
+            if (checked.design_id != design["design_id"] or tuple(design["x"]) != checked.x
+                    or not all(abs(a-b) <= 1e-14 for a,b in zip(design["u"], checked.u))
+                    or checked.design_space_hash != design["design_space_hash"]):
+                raise ValueError("design registration differs from canonical identity")
         old = self.connection.execute("SELECT split FROM designs WHERE design_id=?", (design["design_id"],)).fetchone()
         if old and old["split"] != design["split"]:
             raise ValueError("a reserved/holdout design cannot change its split")
         self.connection.execute(
             "INSERT OR IGNORE INTO designs(design_id,m,p,t,u_m,u_p,split) VALUES (?,?,?,?,?,?,?)",
             tuple(design[key] for key in ("design_id", "m", "p", "t", "u_m", "u_p", "split")))
+        if self.mpt:
+            self.connection.execute("UPDATE designs SET u_t=?,x_json=?,u_json=?,design_space_hash=? WHERE design_id=?",
+                (design["u_t"], canonical_json(list(design["x"])), canonical_json(list(design["u"])),
+                 design["design_space_hash"], design["design_id"]))
 
     def latest(self, cache_key: str) -> EvaluationResult | None:
         row = self.connection.execute(
@@ -113,7 +133,8 @@ class SQLiteEvaluationStore:
             SELECT COUNT(DISTINCT e.design_id) FROM evaluations e JOIN attempts a ON a.eval_id=e.eval_id
             WHERE e.panel_count=? AND e.purpose!='verification' AND (a.launched=1 OR a.status='reserved')
         """, (self.standard_n,)).fetchone()[0]
-        return {"process_launches": counts["launches"], "pending_launch_reservations": counts["reserved"],
+        sequential = self.connection.execute("SELECT COALESCE(SUM(a.launched),0) FROM attempts a JOIN evaluations e USING(eval_id) WHERE e.purpose='sequential'").fetchone()[0]
+        return {**({"sequential_launches": sequential} if self.mpt else {}), "process_launches": counts["launches"], "pending_launch_reservations": counts["reserved"],
                 "distinct_standard_designs": designs,
                 "max_process_launches": self.limits["max_process_launches"],
                 "max_distinct_standard_designs": self.limits["max_distinct_standard_designs"],
@@ -131,6 +152,10 @@ class SQLiteEvaluationStore:
             if snapshot["process_launches"] + snapshot["pending_launch_reservations"] >= cap:
                 raise BudgetExhausted("process_launch_budget_or_final_reserve")
             evaluation = db.execute("SELECT design_id,panel_count,purpose FROM evaluations WHERE eval_id=?", (eval_id,)).fetchone()
+            if self.mpt and evaluation["purpose"] == "sequential" and snapshot["sequential_launches"] >= self.limits["max_sequential_launches"]:
+                raise BudgetExhausted("sequential_launch_budget")
+            if self.mpt and self.config["protocol"]["mode"] == "screening" and snapshot["process_launches"] >= self.config["screening"]["max_process_launches"]:
+                raise BudgetExhausted("screening_launch_budget")
             occupied = db.execute("""
                 SELECT 1 FROM evaluations e JOIN attempts a ON a.eval_id=e.eval_id
                 WHERE e.design_id=? AND e.panel_count=? AND e.purpose!='verification' AND (a.launched=1 OR a.status='reserved') LIMIT 1
@@ -269,7 +294,7 @@ class SQLiteEvaluationStore:
     def exclusion_coordinates(self) -> list[dict[str, Any]]:
         """Coordinate-only view of successes/failures/reservations; never exposes labels."""
         return [dict(row) for row in self.connection.execute(
-            "SELECT design_id,m,p,u_m,u_p FROM designs ORDER BY design_id")]
+            ("SELECT design_id,m,p,t,u_m,u_p,u_t FROM designs ORDER BY design_id" if self.mpt else "SELECT design_id,m,p,u_m,u_p FROM designs ORDER BY design_id"))]
 
     def model(self, model_id: str) -> dict[str, Any] | None:
         row = self.connection.execute("SELECT config_hash,record_json FROM models WHERE model_id=?", (model_id,)).fetchone()
@@ -305,7 +330,7 @@ class SQLiteEvaluationStore:
 
     def holdout_coordinates(self) -> list[dict[str, Any]]:
         return [dict(row) for row in self.connection.execute(
-            "SELECT design_id,m,p,t,u_m,u_p,split FROM designs WHERE split='holdout' ORDER BY rowid")]
+            ("SELECT design_id,m,p,t,u_m,u_p,u_t,split FROM designs WHERE split='holdout' ORDER BY rowid" if self.mpt else "SELECT design_id,m,p,t,u_m,u_p,split FROM designs WHERE split='holdout' ORDER BY rowid"))]
 
     def _dataset(self, split: str, *, accepted_only: bool) -> list[dict[str, Any]]:
         rows = self.connection.execute("""
@@ -321,6 +346,10 @@ class SQLiteEvaluationStore:
             if accepted_only and (result.status != "success" or not result.aerodynamics):
                 continue
             record = {key: row[key] for key in ("design_id", "m", "p", "t", "u_m", "u_p", "split", "eval_id", "status")}
+            if self.mpt:
+                record.update(u_t=row["u_t"], x=json.loads(row["x_json"]), u=json.loads(row["u_json"]),
+                              design_space_hash=row["design_space_hash"], problem_id=result.problem_id,
+                              physical_context_hash=result.physical_context_hash)
             record.update(config_hash=self.config_hash, panel_count=self.standard_n,
                           purpose=result.purpose, failure_reason=result.failure_reason)
             # Review values remain in audited results, never masquerade as accepted CSV labels.
@@ -332,6 +361,8 @@ class SQLiteEvaluationStore:
     def export_csv(self, *, include_holdout: bool = True) -> dict[str, Any]:
         fields = ["design_id", "m", "p", "t", "u_m", "u_p", "split", "eval_id", "status", "config_hash",
                   "panel_count", "purpose", "failure_reason", "alpha_deg", "cl", "cd", "cdp", "cm", "top_xtr", "bot_xtr", "cl_error"]
+        if self.mpt:
+            fields += ["u_t", "x", "u", "design_space_hash", "problem_id", "physical_context_hash"]
         outputs = {}
         datasets_path = self.run_dir / "datasets.json"
         if not include_holdout and datasets_path.is_file():

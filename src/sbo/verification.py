@@ -12,6 +12,7 @@ from uuid import uuid4
 import numpy as np
 
 from .baseline import pressure_diagnostics
+from .design import canonicalize_design, gp_settings, initial_training_count, is_mpt, unit_vector, vector
 from .config import file_sha256, write_json
 from .evaluator import Evaluator, _runner_from_dict
 from .geometry import generate_from_config
@@ -27,10 +28,17 @@ SLOTS = (("160", 160), ("200", 200), ("240", 240), ("200_repeat", 200))
 
 def holdout_metrics(observed, predicted, sigma, config, baseline_cd: float) -> dict:
     y, mean, std = (np.asarray(value, dtype=float) for value in (observed, predicted, sigma))
-    if (y.ndim != 1 or not len(y) or mean.shape != y.shape or std.shape != y.shape
+    if (y.ndim != 1 or (not len(y) and not is_mpt(config)) or mean.shape != y.shape or std.shape != y.shape
             or not all(np.isfinite(value).all() for value in (y, mean, std))
             or np.any(y <= 0) or np.any(std < 0)):
         raise ValueError("holdout metrics require aligned finite CD predictions and nonnegative sigma")
+    requested = config["sampling"]["test_requests"] if is_mpt(config) else len(y)
+    if not len(y) and is_mpt(config):
+        return {"count": 0, "request_count": requested, "success_fraction": 0., "mae": None, "rmse": None,
+                "max_absolute_error": None, "r2": None, "two_sigma_coverage": None,
+                "interval_sigma": config["verification"]["holdout_interval_sigma"],
+                "mae_threshold": max(config["quality"]["holdout"]["absolute_cd_threshold"], config["quality"]["holdout"]["relative_baseline_cd_threshold"] * baseline_cd),
+                "quality_passed": False, "evidence_status": "insufficient_test_evidence", "conditional_on_solver_success": True}
     residual = y - mean
     variance = float(np.mean((y - y.mean()) ** 2))
     # XFOIL's saved CD resolution is 1e-5. R2 below that variance scale is unstable.
@@ -40,7 +48,10 @@ def holdout_metrics(observed, predicted, sigma, config, baseline_cd: float) -> d
     mae = float(np.mean(np.abs(residual)))
     interval = config["verification"]["holdout_interval_sigma"] * std
     roundoff = 16 * np.finfo(float).eps * np.maximum(np.abs(y), np.abs(mean))
-    return {"count": len(y), "mae": mae, "rmse": float(np.sqrt(np.mean(residual ** 2))),
+    return {**({"request_count": requested, "success_fraction": len(y) / requested,
+            "conditional_on_solver_success": True,
+            "evidence_status": "insufficient_test_evidence" if len(y) < config["sampling"]["minimum_test_evidence"] else "sufficient"} if is_mpt(config) else {}),
+            "count": len(y), "mae": mae, "rmse": float(np.sqrt(np.mean(residual ** 2))),
             "max_absolute_error": float(np.max(np.abs(residual))),
             "r2": float(1 - np.mean(residual ** 2) / variance) if len(y) >= 2 and variance > floor else None,
             "r2_not_applicable_reason": None if len(y) >= 2 and variance > floor else "too_few_points_or_target_variance_at_resolution_floor",
@@ -48,7 +59,7 @@ def holdout_metrics(observed, predicted, sigma, config, baseline_cd: float) -> d
             "two_sigma_coverage": float(np.mean(np.abs(residual) <= interval + roundoff)),
             "interval_sigma": config["verification"]["holdout_interval_sigma"], "coverage_is_diagnostic_only": True,
             "coverage_roundoff_policy": "16_machine_epsilon_times_CD_magnitude",
-            "mae_threshold": threshold, "quality_passed": mae <= threshold,
+            "mae_threshold": threshold, "quality_passed": mae <= threshold and (not is_mpt(config) or len(y) >= config["sampling"]["minimum_test_evidence"]),
             "used_for_training_or_candidate_selection": False}
 
 
@@ -139,7 +150,7 @@ def _context(evaluator):
     ranked = sorted((row for row in data.records if row["design_id"] != baseline["design_id"]),
                     key=lambda row: (row["cd"], row["design_id"]))
     count = evaluator.config["verification"]["candidate_count"]
-    if len(ranked) < count:
+    if len(ranked) < count and not is_mpt(evaluator.config):
         raise RuntimeError("insufficient distinct nonbaseline accepted training candidates")
     shapes = [{**{key: row[key] for key in ("design_id", "eval_id", "m", "p", "t", "cd")},
                "role": "baseline" if i == 0 else f"candidate_{i}"} for i, row in enumerate([baseline, *ranked[:count]])]
@@ -151,7 +162,7 @@ def _context(evaluator):
 
 
 def _audit(evaluator, result, design, panel_count, *, pressure):
-    identity = digest([float(value).hex() for value in (*design, evaluator.config["design"]["t"])])
+    identity = canonicalize_design(design, evaluator.config).design_id
     geometry = generate_from_config(evaluator.config, design)
     if (result is None or result.status != "success" or result.design_id != identity
             or result.config_hash != evaluator.config.config_hash or result.fidelity["panel_count"] != panel_count
@@ -176,18 +187,18 @@ def _holdout(evaluator, state, model):
     coordinates = state["freeze"]["holdout_coordinates"]
     doe = evaluator.store.stage("doe")
     expected = {slot["eval_id"] for slot in doe["slots"] if slot["split"] == "holdout" and slot["status"] == "success"}
-    if (len(rows) != evaluator.config["doe"]["holdout_points"] or {row["eval_id"] for row in rows} != expected
-            or {row["design_id"] for row in rows} != {row["design_id"] for row in coordinates}):
+    if ((not is_mpt(evaluator.config) and len(rows) != evaluator.config["doe"]["holdout_points"]) or {row["eval_id"] for row in rows} != expected
+            or not {row["design_id"] for row in rows}.issubset({row["design_id"] for row in coordinates})):
         raise RuntimeError("independent holdout labels differ from frozen DOE split")
     for row in rows:
         result = evaluator.store.get_result(row["eval_id"])
         if result.split != "holdout" or result.purpose != "doe":
             raise RuntimeError("invalid holdout evaluation identity")
-        _audit(evaluator, result, [row["m"], row["p"]], evaluator.config["xfoil"]["standard_n"], pressure=False)
+        _audit(evaluator, result, vector(row, evaluator.config), evaluator.config["xfoil"]["standard_n"], pressure=False)
         if row["cd"] != result.aerodynamics["cd"]:
             raise RuntimeError("holdout dataset CD differs from audited result")
-    mean, std = model.predict([[row["m"], row["p"]] for row in rows])
-    predictions = [{"design_id": row["design_id"], "eval_id": row["eval_id"], "m": row["m"], "p": row["p"],
+    mean, std = model.predict([vector(row, evaluator.config) for row in rows]) if rows else (np.array([]), np.array([]))
+    predictions = [{"design_id": row["design_id"], "eval_id": row["eval_id"], "m": row["m"], "p": row["p"], **({"t": row["t"]} if is_mpt(evaluator.config) else {}),
                     "observed_cd": row["cd"], "predicted_cd": float(mu), "sigma_cd": float(sigma),
                     "residual_cd": float(row["cd"] - mu)} for row, mu, sigma in zip(rows, mean, std)]
     return {"metrics": holdout_metrics([row["cd"] for row in rows], mean, std, evaluator.config,
@@ -213,7 +224,7 @@ def verification_summary(evaluator, state) -> dict:
                 if (not request["save_cp"] or not request["use_reserved_budget"]
                         or datetime.fromisoformat(result.started_at_utc) < datetime.fromisoformat(state["started_at_utc"])):
                     raise RuntimeError("independent slot reused a pre-freeze/cache evaluation")
-                _audit(evaluator, result, [shape["m"], shape["p"]], panel, pressure=True)
+                _audit(evaluator, result, vector(shape, evaluator.config), panel, pressure=True)
                 aero[name] = result.aerodynamics
                 pressure[name], _ = pressure_diagnostics(result)
         shapes.append({**shape, "standard_cd": shape["cd"], "evaluations": evaluations,
@@ -276,7 +287,7 @@ def run_verify(run_dir: str | Path, *, resume: bool = False, stop_after_evaluati
                     if slot["status"] in {"success", "failed", "skipped"}:
                         continue
                     shape = next(item for item in freeze["shapes"] if item["design_id"] == slot["design_id"])
-                    result = evaluator.evaluate([shape["m"], shape["p"]], purpose="verification", panel_count=slot["panel_count"],
+                    result = evaluator.evaluate(vector(shape, evaluator.config), purpose="verification", panel_count=slot["panel_count"],
                         save_cp=True, bypass_cache=True, use_reserved_budget=True, evaluation_id=slot["eval_id"], resume=resume)
                     slot.update(status=result.status, failure_reason=result.failure_reason)
                     evaluator.store.save_stage("verify", "running", state)
